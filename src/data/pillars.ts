@@ -16,6 +16,10 @@ export interface Pillar {
 	shortLabel: string;
 	/** Tagline (1 phrase) utilisée dans les hubs et cartes */
 	tagline: string;
+	/** Date de première publication du guide (AAAA-MM-JJ), pour le schéma Article. */
+	publishedDate: string;
+	/** Date de dernière mise à jour éditoriale (AAAA-MM-JJ) — à modifier à chaque révision du contenu. */
+	updatedDate: string;
 	/** Articles blog mis en avant en tête du pilier (ids sans extension) */
 	featuredPostIds?: readonly string[];
 }
@@ -29,6 +33,8 @@ export const PILLARS_BY_KEY: Record<PillarKey, Pillar> = {
 		shortLabel: 'APA',
 		tagline:
 			'Comprendre l’APA en ligne, ce qu’elle apporte et pourquoi c’est différent d’un coach sportif classique.',
+		publishedDate: '2026-05-04',
+		updatedDate: '2026-10-15',
 		featuredPostIds: ['coach-apa', 'activite-physique-adaptee-exercices'],
 	},
 	'maladie-chronique': {
@@ -39,6 +45,8 @@ export const PILLARS_BY_KEY: Record<PillarKey, Pillar> = {
 		shortLabel: 'Maladie chronique',
 		tagline:
 			'Repères doux pour réinstaller du mouvement à distance quand on vit avec une maladie chronique.',
+		publishedDate: '2026-05-04',
+		updatedDate: '2026-10-15',
 		featuredPostIds: ['fatiguee-bouger-maladie-chronique', 'sport-adapte'],
 	},
 	fatigue: {
@@ -49,6 +57,8 @@ export const PILLARS_BY_KEY: Record<PillarKey, Pillar> = {
 		shortLabel: 'Fatigue',
 		tagline:
 			'Doser le mouvement chez soi quand l’énergie varie, sans culture de la performance.',
+		publishedDate: '2026-05-04',
+		updatedDate: '2026-10-17',
 		featuredPostIds: [
 			'fatigue-chronique-que-faire',
 			'fatigue-chronique-symptomes',

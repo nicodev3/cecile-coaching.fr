@@ -11,6 +11,7 @@ import WhatsAppCtaLink from '../components/WhatsAppCtaLink.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { PILLARS_BY_KEY, type PillarKey } from '../data/pillars';
 import { tieFrenchPunctuation } from '../utils/frenchTypography';
+import { COACH_FAMILY_NAME, COACH_FIRST_NAME, COACH_NAME } from '../consts';
 
 type StructuredData = Record<string, unknown>;
 
@@ -75,9 +76,38 @@ const faqStructuredData: StructuredData = {
 		},
 	})),
 };
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const siteUrl = Astro.site?.toString() ?? `${Astro.url.origin}/`;
+const siteUrlNormalized = siteUrl.endsWith('/') ? siteUrl.slice(0, -1) : siteUrl;
+
+const articleStructuredData: StructuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	'@id': `${pageUrl}#article`,
+	headline: heroTitle ?? pillar.label,
+	description,
+	datePublished: new Date(pillar.publishedDate).toISOString(),
+	dateModified: new Date(pillar.updatedDate).toISOString(),
+	mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+	author: {
+		'@type': 'Person',
+		'@id': `${siteUrlNormalized}/a-propos/#cecile`,
+		name: COACH_NAME,
+		givenName: COACH_FIRST_NAME,
+		familyName: COACH_FAMILY_NAME,
+		url: `${siteUrlNormalized}/a-propos/`,
+	},
+	publisher: { '@id': `${siteUrlNormalized}/#coaching-service` },
+	inLanguage: 'fr-FR',
+	...(heroImage ? { image: [new URL(heroImage.src, Astro.site).toString()] } : {}),
+};
 ---
 
-<BaseLayout title={title} description={description} structuredData={faqStructuredData}>
+<BaseLayout
+	title={title}
+	description={description}
+	structuredData={[articleStructuredData, faqStructuredData]}
+>
 	<Fragment slot="header">
 		<Header />
 	</Fragment>
@@ -239,7 +269,7 @@ const faqStructuredData: StructuredData = {
 				<div class="mt-6 space-y-3">
 					{
 						faqs.map((f) => (
-							<details class="group rounded-2xl bg-white/70 px-5 py-4 ring-1 ring-black/5">
+							<details class="accordion-item group rounded-2xl bg-white/70 px-5 py-4 ring-1 ring-black/5">
 								<summary class="cursor-pointer list-none text-base font-semibold text-(--on-surface) outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--plum)">
 									<span class="flex items-center justify-between gap-3">
 										<span>{tieFrenchPunctuation(f.q)}</span>

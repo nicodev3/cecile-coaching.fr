@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import coachImage from '../assets/cecile-coach-apa.webp';
 import { COACH_NAME } from '../consts';
 import WhatsAppCtaLink from './WhatsAppCtaLink.astro';
@@ -6,8 +7,7 @@ import WhatsAppCtaLink from './WhatsAppCtaLink.astro';
 const ytVideoId = 'tT4GFMTYE4k';
 const ytEmbedQuery =
 	'si=JiE3xxtSmPTgzafW&modestbranding=1&rel=0&playsinline=1';
-const ytEmbedUrl = `https://www.youtube.com/embed/${ytVideoId}?${ytEmbedQuery}`;
-const ytEmbedUrlAutoplay = `${ytEmbedUrl}&autoplay=1`;
+const ytEmbedUrlAutoplay = `https://www.youtube.com/embed/${ytVideoId}?${ytEmbedQuery}&autoplay=1`;
 
 const reveal =
 	'opacity-0 translate-y-4 transition duration-700 ease-out will-change-transform will-change-opacity motion-reduce:transition-none data-[revealed=true]:opacity-100 data-[revealed=true]:translate-y-0';
@@ -26,10 +26,10 @@ const reveal =
 				class="pointer-events-none absolute -inset-4 -z-10 rotate-3 rounded-2xl border-2 border-(--primary-fixed-dim)"
 				aria-hidden="true"
 			/>
-			<img
-				src={coachImage.src}
-				width={coachImage.width}
-				height={coachImage.height}
+			<Image
+				src={coachImage}
+				widths={[400, 640, 800, 1200]}
+				sizes="(min-width: 768px) min(50vw, 600px), 100vw"
 				alt={`${COACH_NAME}, coach sportive BPJEPS — accompagnement sportif adapté`}
 				loading="lazy"
 				decoding="async"
@@ -61,24 +61,15 @@ const reveal =
 					id="coach-video-root"
 					class="relative aspect-video overflow-hidden rounded-2xl bg-black shadow-lg ring-1 ring-(--outline-variant)/30"
 				>
-					<iframe
-						class="absolute inset-0 hidden size-full border-0 lg:block"
-						src={ytEmbedUrl}
-						title={`Vidéo de présentation - ${COACH_NAME}, coach APA en ligne`}
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-						referrerpolicy="strict-origin-when-cross-origin"
-						allowfullscreen
-						loading="lazy"
-					/>
 					<img
 						src={`https://i.ytimg.com/vi/${ytVideoId}/hqdefault.jpg`}
 						alt={`${COACH_NAME}, coach sportive BPJEPS — accompagnement sportif adapté`}
-						class="coach-yt-poster absolute inset-0 z-0 size-full object-cover lg:hidden"
+						class="coach-yt-poster absolute inset-0 z-0 size-full object-cover"
 						loading="lazy"
 						decoding="async"
 					/>
 					<div
-						class="coach-yt-facade absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 lg:hidden"
+						class="coach-yt-facade absolute inset-0 z-10 flex flex-col items-center justify-center gap-3"
 					>
 						<div class="absolute inset-0 bg-black/35" aria-hidden="true" />
 						<button
@@ -90,7 +81,7 @@ const reveal =
 						</button>
 					</div>
 					<iframe
-						class="coach-yt-mobile pointer-events-none absolute inset-0 z-5 size-full border-0 opacity-0 transition-opacity duration-200 lg:hidden"
+						class="coach-yt-mobile pointer-events-none absolute inset-0 z-5 size-full border-0 opacity-0 transition-opacity duration-200"
 						data-src={ytEmbedUrlAutoplay}
 						title={`Vidéo de présentation - ${COACH_NAME}, coach APA en ligne`}
 						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
@@ -106,7 +97,6 @@ const reveal =
 		(function () {
 			var root = document.getElementById('coach-video-root');
 			if (!root) return;
-			if (window.matchMedia('(min-width: 1024px)').matches) return;
 
 			var facade = root.querySelector('.coach-yt-facade');
 			var poster = root.querySelector('.coach-yt-poster');

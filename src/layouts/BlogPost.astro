@@ -53,8 +53,8 @@ const byPillar =
 	relatedPillars && relatedPillars.length > 0
 		? others.filter((p) => p.data.relatedPillars?.some((k) => relatedPillars.includes(k)))
 		: others;
-const relatedPosts = [...byPillar]
-	.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+const relatedPosts = byPillar
+	.toSorted((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
 	.slice(0, 2);
 if (relatedPosts.length < 2) {
 	const taken = new Set(relatedPosts.map((p) => p.id));
@@ -71,7 +71,7 @@ const blogPostingStructuredData = {
 	headline: title,
 	description: seoDescription,
 	datePublished: pubDate.toISOString(),
-	...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
+	dateModified: (updatedDate ?? pubDate).toISOString(),
 	mainEntityOfPage: {
 		'@type': 'WebPage',
 		'@id': pageUrl,

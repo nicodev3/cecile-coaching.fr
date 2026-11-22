@@ -200,3 +200,23 @@ body {
 		transform: translateY(0.75rem);
 	}
 }
+
+/* Ouverture/fermeture animée des accordéons FAQ (CSS natif, sans JS).
+   Les navigateurs sans ::details-content / interpolate-size ouvrent simplement sans animation. */
+.accordion-item::details-content {
+	interpolate-size: allow-keywords;
+	overflow: clip;
+	contain: layout;
+}
+
+.accordion-item:not([open])::details-content {
+	block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.accordion-item::details-content {
+		transition:
+			block-size 0.3s ease-in-out,
+			content-visibility 0.3s ease-in-out allow-discrete;
+	}
+}

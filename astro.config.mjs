@@ -12,6 +12,11 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://cecilecoaching.fr',
   trailingSlash: 'always',
+  // Précharge une page au survol/focus de son lien.
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   // Barre dev Astro masquait la barre Impeccable live en bas de viewport.
   devToolbar: {
     enabled: false,

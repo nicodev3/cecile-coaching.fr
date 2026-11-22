@@ -181,6 +181,7 @@ const reveal =
     <dialog
       class="m-auto w-[min(42rem,calc(100%-2rem))] max-h-[calc(100dvh-2rem)] rounded-2xl border border-(--outline-variant) bg-(--surface) p-0 text-(--primary) shadow-2xl backdrop:bg-black/45"
       data-review-dialog
+      closedby="any"
       aria-labelledby="review-dialog-title"
     >
       <div class="p-6 sm:p-8">
@@ -298,7 +299,10 @@ const reveal =
     () => reviewDialog.close(),
   );
 
-  reviewDialog?.addEventListener("click", (event) => {
-    if (event.target === reviewDialog) reviewDialog.close();
-  });
+  // Repli pour les navigateurs sans <dialog closedby="any"> (light dismiss natif).
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    reviewDialog?.addEventListener("click", (event) => {
+      if (event.target === reviewDialog) reviewDialog.close();
+    });
+  }
 </script>
