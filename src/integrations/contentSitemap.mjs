@@ -26,7 +26,8 @@ export default function contentSitemap() {
 									const schema = JSON.parse(match[1]);
 									const nodes = Array.isArray(schema) ? schema : (schema['@graph'] ?? [schema]);
 									for (const node of nodes) {
-										if (node['@type'] !== 'BlogPosting') continue;
+										// Articles du blog (BlogPosting) et pages piliers (Article, date dans src/data/pillars.ts).
+										if (node['@type'] !== 'BlogPosting' && node['@type'] !== 'Article') continue;
 										const date = new Date(node.dateModified ?? node.datePublished);
 										if (Number.isNaN(date.getTime())) throw new Error(`Invalid editorial date in ${filename}`);
 										const relative = path.relative(root, filename).split(path.sep).join('/');
