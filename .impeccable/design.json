@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-20T19:50:00+02:00",
+  "generatedAt": "2026-12-10T12:00:00+01:00",
   "title": "Design System: RE-FLOW",
   "extensions": {
     "colorMeta": {
@@ -94,6 +94,81 @@
           "oklch(92% 0.005 260)"
         ]
       },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Ardoise corps",
+        "canonical": "#334155",
+        "tonalRamp": [
+          "oklch(18% 0.03 257)",
+          "oklch(26% 0.03 257)",
+          "oklch(37% 0.03 257)",
+          "oklch(46% 0.03 257)",
+          "oklch(55% 0.025 257)",
+          "oklch(65% 0.02 257)",
+          "oklch(78% 0.015 257)",
+          "oklch(94% 0.005 257)"
+        ]
+      },
+      "secondary-text": {
+        "role": "neutral",
+        "displayName": "Gris secondaire",
+        "canonical": "#676767",
+        "tonalRamp": [
+          "oklch(20% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "surface-container": {
+        "role": "neutral",
+        "displayName": "Coquille",
+        "canonical": "#f5f6f3",
+        "tonalRamp": [
+          "oklch(25% 0.005 120)",
+          "oklch(35% 0.006 120)",
+          "oklch(45% 0.007 120)",
+          "oklch(55% 0.007 120)",
+          "oklch(65% 0.006 120)",
+          "oklch(76% 0.005 120)",
+          "oklch(87% 0.005 120)",
+          "oklch(97% 0.004 120)"
+        ]
+      },
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Blanc carte",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(20% 0 0)",
+          "oklch(32% 0 0)",
+          "oklch(44% 0 0)",
+          "oklch(56% 0 0)",
+          "oklch(68% 0 0)",
+          "oklch(80% 0 0)",
+          "oklch(91% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Contour",
+        "canonical": "#858585",
+        "tonalRamp": [
+          "oklch(22% 0 0)",
+          "oklch(32% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
       "whatsapp-ink": {
         "role": "tertiary",
         "displayName": "WhatsApp encré",
@@ -119,9 +194,17 @@
         "displayName": "Headline",
         "purpose": "H2 de section, titres de blocs marketing."
       },
+      "title": {
+        "displayName": "Title",
+        "purpose": "H3 de cartes et sous-blocs — Montserrat 600."
+      },
       "body": {
         "displayName": "Body",
-        "purpose": "Paragraphes, UI, formulaires — Hanken Grotesk."
+        "purpose": "Paragraphes et UI — Hanken Grotesk."
+      },
+      "body-lg": {
+        "displayName": "Body large",
+        "purpose": "Lead hero et introductions de section."
       },
       "label": {
         "displayName": "Label",
@@ -160,6 +243,16 @@
         "name": "ui-quick",
         "value": "color 200ms ease, background-color 200ms ease",
         "purpose": "Liens WhatsApp et micro-interactions."
+      },
+      {
+        "name": "accordion",
+        "value": "block-size 300ms ease-in-out, content-visibility 300ms ease-in-out allow-discrete",
+        "purpose": "Ouverture/fermeture des accordéons FAQ en CSS natif ; désactivé sous prefers-reduced-motion."
+      },
+      {
+        "name": "floating-hide",
+        "value": "opacity + translateY(0.75rem)",
+        "purpose": "Masquage du bouton WhatsApp flottant ; fondu seul sous prefers-reduced-motion."
       }
     ],
     "breakpoints": [
@@ -186,12 +279,12 @@
       "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; font-family: 'Hanken Grotesk', Segoe UI, sans-serif; font-size: 1rem; font-weight: 500; padding: 1rem 2rem; border: 2px solid rgba(96, 64, 106, 0.4); border-radius: 9999px; background-color: #ffffff; color: #60406A; cursor: pointer; transition: background-color 0.2s ease; } .ds-btn-secondary:hover { background-color: #f5f6f3; } .ds-btn-secondary:focus-visible { outline: 2px solid #60406A; outline-offset: 4px; }"
     },
     {
-      "name": "Text Field",
-      "kind": "input",
+      "name": "WhatsApp Contact Card",
+      "kind": "custom",
       "refersTo": "card-surface",
-      "description": "Champs contact — coins xl, ring focus plum.",
-      "html": "<label class=\"ds-field-wrap\">Prénom<input class=\"ds-input\" type=\"text\" placeholder=\"Ton prénom\" /></label>",
-      "css": ".ds-field-wrap { display: block; font-family: 'Hanken Grotesk', Segoe UI, sans-serif; font-size: 0.875rem; font-weight: 500; color: #111827; } .ds-input { margin-top: 0.5rem; width: 100%; box-sizing: border-box; padding: 0.875rem 1rem; border-radius: 0.75rem; border: 1px solid #858585; background-color: #f5f6f3; color: #111827; font-family: inherit; font-size: 1rem; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-input::placeholder { color: #676767; } .ds-input:focus { border-color: #60406A; outline: none; box-shadow: 0 0 0 3px rgba(96, 64, 106, 0.12); }"
+      "description": "Section contact — carte blanche centrée avec CTA WhatsApp, délai de réponse et mention de confidentialité.",
+      "html": "<div class=\"ds-contact-card\"><a class=\"ds-contact-cta\" href=\"#\">Écrire à Cécile sur WhatsApp</a><p class=\"ds-contact-meta\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6v6l4 2\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg>Réponse sous 24 à 48 h ouvrées</p><p class=\"ds-contact-note\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg>Échange confidentiel : ton message arrive directement à Cécile.</p></div>",
+      "css": ".ds-contact-card { max-width: 42rem; padding: 2rem; border-radius: 1.5rem; background-color: #ffffff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.05); text-align: center; font-family: 'Hanken Grotesk', Segoe UI, sans-serif; } .ds-contact-cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem 2.5rem; border-radius: 9999px; background-color: var(--whatsapp-ink, #0b6b3a); color: #ffffff; font-size: 1rem; font-weight: 600; text-decoration: none; transition: background-color 0.2s ease; } .ds-contact-cta:hover { background-color: var(--whatsapp-btn-hover, #075e54); } .ds-contact-cta:focus-visible { outline: 2px solid #0b6b3a; outline-offset: 4px; } .ds-contact-meta, .ds-contact-note { display: flex; align-items: flex-start; justify-content: center; gap: 0.5rem; margin: 1.25rem 0 0; font-size: 0.875rem; line-height: 1.625; color: #676767; } .ds-contact-meta svg, .ds-contact-note svg { flex-shrink: 0; margin-top: 0.2rem; color: #60406A; } .ds-contact-note { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(0, 0, 0, 0.05); }"
     },
     {
       "name": "Navigation Link",
@@ -207,7 +300,7 @@
       "refersTo": "card-surface",
       "description": "Carte blanche contact / aside — rounded-2xl, ring léger.",
       "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">Réponse rapide</h3><p class=\"ds-card-body\">Réponse sous 24 à 48 h ouvrées.</p></article>",
-      "css": ".ds-card { background-color: #ffffff; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05); font-family: 'Hanken Grotesk', Segoe UI, sans-serif; } .ds-card-title { margin: 0 0 0.5rem; font-family: Montserrat, Segoe UI, sans-serif; font-size: 1rem; font-weight: 600; color: #111827; letter-spacing: -0.02em; } .ds-card-body { margin: 0; font-size: 0.875rem; line-height: 1.5; color: #676767; }"
+      "css": ".ds-card { background-color: #ffffff; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.05); font-family: 'Hanken Grotesk', Segoe UI, sans-serif; } .ds-card-title { margin: 0 0 0.5rem; font-family: Montserrat, Segoe UI, sans-serif; font-size: 1rem; font-weight: 600; color: #111827; letter-spacing: -0.02em; } .ds-card-body { margin: 0; font-size: 0.875rem; line-height: 1.5; color: #676767; }"
     },
     {
       "name": "Blog Filter Chip",
