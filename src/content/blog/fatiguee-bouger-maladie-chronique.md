@@ -2,7 +2,7 @@
 title: "Fatigue chronique : bouger ou se reposer ?"
 description: "Fatigue chronique et activité physique : faut-il bouger ou se reposer ? Comprendre l’inactivité et le mouvement adapté sans s’épuiser."
 pubDate: 'May 18 2026'
-updatedDate: 'Aug 16 2026'
+updatedDate: 'Dec 10 2026'
 heroImage: '../../assets/une_femme_dans_la_50aine_fatigue.webp'
 showQuizCta: true
 relatedPillars:
@@ -80,6 +80,8 @@ Si tu vis avec une maladie chronique et que tu veux reprendre le mouvement sans 
 
 C’est de **vérifier que le cadre est adapté à ta réalité** : à ta pathologie, à ta fatigue, à tes fluctuations d’énergie.
 
+Une exception importante : si tes symptômes s’aggravent nettement, parfois un ou deux jours après un effort même modeste, parles-en à ton médecin avant toute reprise. Ce **malaise post-effort** est le signe central du [syndrome de fatigue chronique (EM/SFC)](/blog/syndrome-de-fatigue-chronique/), où une progression automatique de l’activité n’est pas recommandée.
+
 C’est exactement ce que propose l’immersion gratuite RE-FLOW : quatre jours en ligne pour explorer une approche du mouvement pensée pour les corps qui ont leurs propres règles. Sans performance. Sans culpabilité. À ton rythme, où que tu sois en France.
 
 ---
@@ -89,3 +91,12 @@ Et si tu préfères [être accompagnée pour reprendre une activité physique](/
 ---
 
 *Pour aller plus loin :* [Fatigue chronique et mouvement](/fatigue-chronique-mouvement/) · [Activité Physique Adaptée (APA)](/activites-physiques-adaptees/) · [Mouvement et maladie chronique](/mouvement-maladie-chronique/) · [Coach APA : rôle et accompagnement](/blog/coach-apa/)
+
+---
+
+## Sources
+
+- [Assurance Maladie — Asthénie (fatigue) : que faire et quand consulter ?](https://www.ameli.fr/assure/sante/themes/asthenie-fatigue/bons-reflexes-cas-faut-consulter)
+- [Assurance Maladie — Un cas particulier : le syndrome de fatigue chronique](https://www.ameli.fr/assure/sante/themes/asthenie-fatigue/un-cas-particulier-le-syndrome-de-fatigue-chronique)
+- [NICE — Myalgic encephalomyelitis / chronic fatigue syndrome (NG206)](https://www.nice.org.uk/guidance/ng206/chapter/recommendations) (en anglais)
+- [Assurance Maladie — La prescription d’activité physique adaptée](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee)

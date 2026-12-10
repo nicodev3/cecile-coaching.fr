@@ -3,7 +3,7 @@ title: "Coach APA : c’est quoi exactement ?"
 seoTitle: "Coach APA : c’est quoi ? Rôle et différences | RE-FLOW"
 description: "Un coach APA adapte le mouvement à la santé. Rôle, différences avec un kiné ou un coach sportif, et accompagnement RE-FLOW en visio."
 pubDate: 'Feb 22 2026'
-updatedDate: 'Oct 4 2026'
+updatedDate: 'Dec 10 2026'
 heroImage: '../../assets/cecile-coach-apa.webp'
 showQuizCta: true
 relatedPillars:
@@ -243,7 +243,7 @@ Non. Le coaching APA s’adresse aussi aux personnes qui n’ont pas fait de spo
 
 ### Comment choisir un bon coach APA ?
 
-Cherche un accompagnement qui parle d’adaptation, d’écoute, de progressivité et de limites. À distance, vérifie aussi que les séances en visio sont pensées pour ton espace, ton énergie et ton niveau du jour. Un bon cadre APA ne banalise pas la fatigue ou la douleur, ne promet pas de résultat miracle, et ne te pousse pas à ignorer les signaux de ton corps.
+Cherche un accompagnement qui parle d’adaptation, d’écoute, de progressivité et de limites. À distance, vérifie aussi que les séances en visio sont pensées pour ton espace, ton énergie et ton niveau du jour. Un bon cadre APA ne banalise pas la fatigue ou la douleur, ne promet pas de résultat miracle, et ne te pousse pas à ignorer les signaux de ton corps. Pour comparer les offres à distance critère par critère, lis [Comment choisir un accompagnement APA en visio](/blog/choisir-accompagnement-apa-visio/).
 
 ---
 
@@ -254,3 +254,10 @@ Un **coach APA** accompagne la reprise du mouvement grâce à l'**Activité Phys
 L’APA ne remplace ni le médecin, ni le kinésithérapeute. Elle offre un cadre complémentaire pour bouger de façon plus sûre, plus douce et plus durable.
 
 *Tu veux en savoir plus sur cette approche ?* Retrouve la page dédiée [Activité Physique Adaptée (APA)](/activites-physiques-adaptees/), découvre concrètement l’accompagnement [coaching sportif adapté en ligne](/coach-apa-en-ligne/) proposé par RE-FLOW, ou consulte [le parcours de Cécile](/a-propos/).
+
+---
+
+## Sources
+
+- [Assurance Maladie — La prescription d’activité physique adaptée](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee)
+- [Ministère des Sports — Les éducateurs sportifs (déclaration et registre)](https://www.sports.gouv.fr/educateurs-sportifs)

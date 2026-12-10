@@ -124,6 +124,8 @@ Quelques questions à te poser (ou à poser au professionnel) :
 - **Le professionnel pose-t-il des questions sur ta santé, tes traitements, tes symptômes ?** C’est le principe même de l’APA.
 - Propose-t-il des **alternatives** les jours avec douleur, fatigue ou symptômes ?
 
+Pour un accompagnement à distance, la liste complète des critères est dans le guide [Comment choisir un accompagnement APA en visio](/blog/choisir-accompagnement-apa-visio/).
+
 ---
 
 ## Conclusion
@@ -135,3 +137,10 @@ Si tu te reconnais dans ce dernier profil, l’accompagnement peut aussi passer 
 ---
 
 *Tu veux découvrir le programme à distance ?* Découvre le [coaching sportif adapté en ligne](/coach-apa-en-ligne/) proposé par RE-FLOW, consulte [le parcours de Cécile](/a-propos/), ou pour un panorama APA sur ce site, vois [Activité Physique Adaptée en ligne](/activites-physiques-adaptees/).
+
+---
+
+## Sources
+
+- [Assurance Maladie — La prescription d’activité physique adaptée](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee)
+- [Ministère des Sports — Les éducateurs sportifs (déclaration et registre)](https://www.sports.gouv.fr/educateurs-sportifs)
