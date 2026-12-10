@@ -3,7 +3,7 @@ import {
 	ArrowDown,
 	BatteryLow,
 	CircleGauge,
-	Frown,
+	Cloud,
 	PersonStanding,
 	RefreshCw,
 	Sprout,
@@ -15,23 +15,23 @@ import {
 const cycle = [
 	{
 		title: 'Fatigue',
-		desc: "Avec les douleurs chroniques l’énergie baisse, tu te sens fatiguée.",
+		desc: "Avec la maladie, les traitements ou les douleurs, l’énergie baisse et la fatigue s’installe.",
 		icon: BatteryLow,
 	},
 	{
 		title: 'Moins de mouvement',
-		desc: "Le corps est moins sollicité : tu deviens sédentaire.",
+		desc: "Pour se préserver, on bouge moins : le corps est de moins en moins sollicité.",
 		icon: TrendingDown,
 	},
 	{
-		title: 'Fonte de la masse musculaire',
-		desc: "À cause de l’inactivité, la force et l’endurance diminuent peu à peu.",
+		title: 'Perte de force',
+		desc: "Moins sollicités, les muscles perdent peu à peu force et endurance.",
 		icon: PersonStanding,
 	},
 	{
 		title: 'Découragement',
-		desc: 'Tu perds confiance dans ton corps, et se remettre en mouvement devient difficile.',
-		icon: Frown,
+		desc: 'La confiance dans ton corps s’effrite, et reprendre le mouvement paraît plus difficile.',
+		icon: Cloud,
 	},
 ];
 
@@ -122,18 +122,19 @@ const reveal =
 						<RefreshCw class="size-4" stroke-width={2.5} /> Et ça recommence
 					</p>
 				</div>
-				<p class="mt-8 text-center text-sm text-(--secondary)">
-					Chaque tour du cercle renforce le suivant. Bonne nouvelle : il suffit d’agir sur un seul maillon pour l’inverser.
+				<p class="mx-auto mt-10 max-w-2xl text-center text-lg leading-relaxed text-(--secondary)">
+					Chaque tour du cercle renforce le suivant.{' '}
+					<strong class="font-semibold text-(--primary)">Bonne nouvelle : il suffit d’agir sur un seul maillon pour l’inverser.</strong>
 				</p>
 			</div>
 
-			<div class="relative mt-24 border-t border-(--outline-variant)/40 pt-16 sm:pt-20">
+			<div class="relative mt-12 pt-4 sm:mt-16">
 				<div class="relative z-10 mx-auto max-w-4xl text-center">
-					<h3 class="text-3xl font-medium tracking-tight text-(--primary) sm:text-4xl lg:text-5xl">La solution RE-FLOW</h3>
+					<h3 class="text-2xl text-(--primary) sm:text-3xl">La solution RE-FLOW</h3>
 					<p class="mt-4 text-lg text-(--on-surface-variant)">Une approche bienveillante pour refaire place au mouvement.</p>
 				</div>
 
-				<ul class="relative z-10 mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+				<ul class="relative z-10 mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
 					{pillars.map((pillar) => (
 						<li class="flex flex-col gap-2">
 							<div class="flex items-center gap-3">
@@ -147,7 +148,7 @@ const reveal =
 					))}
 				</ul>
 				
-				<div class="relative z-10 mt-16 text-center">
+				<div class="relative z-10 mt-10 text-center">
 					<a
 						href="#programme"
 						class="inline-flex min-h-11 items-center rounded-sm text-base font-semibold text-(--primary) underline decoration-(--primary)/40 underline-offset-4 transition hover:decoration-(--primary)"
