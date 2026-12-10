@@ -112,6 +112,18 @@ body {
 	blockquote {
 		text-wrap: pretty;
 	}
+
+	/* Contour clavier par défaut, en couche base : les utilitaires focus-visible:* des composants restent prioritaires.
+	   Sur fond plum, poser [--focus-ring:var(--on-primary)] sur le bloc parent. */
+	:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+		outline: 2px solid var(--focus-ring, var(--primary));
+		outline-offset: 3px;
+	}
+
+	::selection {
+		background-color: var(--primary-fixed);
+		color: var(--ink);
+	}
 }
 
 .soft-glow {
