@@ -1,25 +1,16 @@
 ---
 import { ChevronLeft, ChevronRight, Star, X } from "@lucide/astro";
+import { TUNNEL_IMMERSION_CTA_LABEL } from "../consts";
+import TunnelCtaLink from "./TunnelCtaLink.astro";
+
+interface Props {
+  /** Affiche l'appel vers l'immersion gratuite sous les avis (campagne UTM à fournir). */
+  immersionCampaign?: string;
+}
+
+const { immersionCampaign } = Astro.props;
 
 const testimonials = [
-  {
-    name: "Anne Sandrine Blanc",
-    source: "Avis Google",
-    quote:
-      "Cécile a développé pour moi un programme parfaitement adapté et personnalisé qui répond absolument à mes attentes. Elle a pris le temps de m’écouter et de rechercher pour moi les exercices les plus pertinents. Le soin qu’elle a mis à la préparation du programme est très important. J’ai à ma disposition plusieurs modules que je peux effectuer séparément ou combinés selon le temps que je peux consacrer et ce que j’ai décidé de travailler. Cécile est venue à la maison me montrer chaque exercice en détail et les vidéos de support sont très bien faites, faciles à utiliser et permettent de réaliser les exercices en suivant chaque mouvement à l’écran. C’est extrêmement bien fait et les différents liens sont super fluides pour ne pas perdre de temps à chercher ce que l’on veut visionner. On peut suivre la séance entière à l’écran si on veut. Le support pdf permet en plus de se repérer à l’avance et faire son choix au coup par coup ou pour la semaine si on veut. J’adore son dynamisme qui donne de l’énergie et sa présence virtuelle avec sa voix qui encourage est vraiment sympa :) Un grand merci à Cécile !",
-  },
-  {
-    name: "Rachel",
-    source: "",
-    quote:
-      "Merci infiniment pour toutes ces séances qui m’ont apporté beaucoup, que ce soit pour un mieux-être physique et moral, une reprise de confiance en moi et bien d’autres choses encore.",
-  },
-  {
-    name: "Aude",
-    source: "",
-    quote:
-      "J’en profite pour te remercier pour cette super année avec toi. Ta bonne humeur communicative, la qualité de tes cours, ta gentillesse et ta bienveillance sont très précieux et je me sens chanceuse d’en bénéficier.",
-  },
   {
     name: "Martine",
     source: "Avis Google",
@@ -37,6 +28,24 @@ const testimonials = [
     source: "",
     quote:
       "Le suivi est précieux : je me sens comprise, et je sais quoi faire même les jours où je suis moins en forme.",
+  },
+  {
+    name: "Rachel",
+    source: "",
+    quote:
+      "Merci infiniment pour toutes ces séances qui m’ont apporté beaucoup, que ce soit pour un mieux-être physique et moral, une reprise de confiance en moi et bien d’autres choses encore.",
+  },
+  {
+    name: "Anne Sandrine Blanc",
+    source: "Avis Google",
+    quote:
+      "Cécile a développé pour moi un programme parfaitement adapté et personnalisé qui répond absolument à mes attentes. Elle a pris le temps de m’écouter et de rechercher pour moi les exercices les plus pertinents. Le soin qu’elle a mis à la préparation du programme est très important. J’ai à ma disposition plusieurs modules que je peux effectuer séparément ou combinés selon le temps que je peux consacrer et ce que j’ai décidé de travailler. Cécile est venue à la maison me montrer chaque exercice en détail et les vidéos de support sont très bien faites, faciles à utiliser et permettent de réaliser les exercices en suivant chaque mouvement à l’écran. C’est extrêmement bien fait et les différents liens sont super fluides pour ne pas perdre de temps à chercher ce que l’on veut visionner. On peut suivre la séance entière à l’écran si on veut. Le support pdf permet en plus de se repérer à l’avance et faire son choix au coup par coup ou pour la semaine si on veut. J’adore son dynamisme qui donne de l’énergie et sa présence virtuelle avec sa voix qui encourage est vraiment sympa :) Un grand merci à Cécile !",
+  },
+  {
+    name: "Aude",
+    source: "",
+    quote:
+      "J’en profite pour te remercier pour cette super année avec toi. Ta bonne humeur communicative, la qualité de tes cours, ta gentillesse et ta bienveillance sont très précieux et je me sens chanceuse d’en bénéficier.",
   },
   {
     name: "Emmanuel",
@@ -66,10 +75,13 @@ const reveal =
   <div class="mx-auto max-w-container">
     <h2
       id="testimonials-title"
-      class="mb-16 px-2 text-center text-3xl text-(--primary) sm:text-5xl"
+      class="px-2 text-center text-3xl text-(--primary) sm:text-5xl text-balance"
     >
-      Elles ont reconnecté avec leur corps
+      Ce que disent les personnes accompagnées par Cécile
     </h2>
+    <p class="mx-auto mt-4 mb-12 max-w-2xl px-2 text-center text-lg leading-relaxed text-(--on-surface-body) text-pretty">
+      Leurs mots, tels quels&nbsp;: en ligne, à domicile ou en cours collectif.
+    </p>
 
     <div class="relative" data-testimonials-carousel>
       <div
@@ -86,6 +98,7 @@ const reveal =
               data-carousel-slide
             >
               <div>
+                {t.source === "Avis Google" && (
                 <div class="mb-4 flex items-center justify-between gap-3">
                   <div
                     class="flex gap-0.5"
@@ -99,7 +112,6 @@ const reveal =
                       />
                     ))}
                   </div>
-                  {t.source === "Avis Google" && (
                     <p class="inline-flex items-center gap-1.5 rounded-full bg-(--surface-container) px-2.5 py-1 text-xs font-semibold tracking-wide text-(--primary)">
                       <svg
                         class="size-3.5 shrink-0"
@@ -125,8 +137,8 @@ const reveal =
                       </svg>
                       Avis Google
                     </p>
-                  )}
                 </div>
+                )}
                 <blockquote
                   class="text-(--secondary) italic leading-relaxed"
                   style={
@@ -144,6 +156,7 @@ const reveal =
                     data-review-opener
                     data-review-author={t.name}
                     data-review-quote={t.quote}
+                    data-review-google={t.source === "Avis Google" ? "true" : undefined}
                     aria-haspopup="dialog"
                   >
                     Lire la suite de l’avis
@@ -178,6 +191,20 @@ const reveal =
       </button>
     </div>
 
+    {
+      immersionCampaign && (
+        <div class="mt-12 flex flex-col items-center gap-3 text-center">
+          <TunnelCtaLink
+            campaign={immersionCampaign}
+            class="inline-flex items-center justify-center rounded-full bg-(--primary) px-8 py-4 text-base font-medium text-(--on-primary) transition hover:bg-(--primary-container)"
+          >
+            {TUNNEL_IMMERSION_CTA_LABEL}
+          </TunnelCtaLink>
+          <p class="text-sm text-(--secondary)">Gratuite et sans engagement.</p>
+        </div>
+      )
+    }
+
     <dialog
       class="m-auto w-[min(42rem,calc(100%-2rem))] max-h-[calc(100dvh-2rem)] rounded-2xl border border-(--outline-variant) bg-(--surface) p-0 text-(--primary) shadow-2xl backdrop:bg-black/45"
       data-review-dialog
@@ -191,6 +218,7 @@ const reveal =
               class="mb-3 flex gap-0.5"
               role="img"
               aria-label="5 étoiles sur 5"
+              data-review-stars
             >
               {Array.from({ length: 5 }).map(() => (
                 <Star
@@ -287,6 +315,9 @@ const reveal =
       opener.addEventListener("click", () => {
         if (!reviewDialog || !reviewTitle || !reviewContent) return;
         reviewTitle.textContent = opener.dataset.reviewAuthor || "Avis client";
+        reviewDialog
+          .querySelector<HTMLElement>("[data-review-stars]")
+          ?.toggleAttribute("hidden", opener.dataset.reviewGoogle !== "true");
         reviewContent.textContent = `« ${opener.dataset.reviewQuote || ""} »`;
 
         reviewDialog.showModal();

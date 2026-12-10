@@ -1,5 +1,7 @@
 ---
 import { CalendarDays, Laptop, WalletCards } from '@lucide/astro';
+import { TUNNEL_IMMERSION_CTA_LABEL } from '../consts';
+import TunnelCtaLink from './TunnelCtaLink.astro';
 import WhatsAppCtaLink from './WhatsAppCtaLink.astro';
 
 const reveal =
@@ -52,21 +54,23 @@ const reveal =
 		<div class="mx-auto mt-10 max-w-2xl rounded-2xl bg-(--sage)/25 p-6 text-center sm:p-8">
 			<p class="text-lg font-semibold text-(--primary)">Tu veux connaître le tarif avant de t’engager ?</p>
 			<p class="mt-2 text-(--secondary)">
-				Un message suffit : on regarde ta situation et je te réponds clairement, sans pression.
+				Un message suffit : on regarde ta situation et je te réponds clairement, sans pression. Et si tu
+				préfères essayer d’abord, l’immersion de 4 jours est gratuite.
 			</p>
-			<div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
-				<a
+			<div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+				<TunnelCtaLink
+					campaign="pricing"
 					class="inline-flex items-center justify-center rounded-full bg-(--primary) px-8 py-3 text-base font-semibold text-(--on-primary) transition hover:bg-(--primary-container)"
-					href="#contact"
 				>
-					Échanger sur le tarif
-				</a>
+					{TUNNEL_IMMERSION_CTA_LABEL}
+				</TunnelCtaLink>
 				<WhatsAppCtaLink
 					campaign="pricing"
 					showIcon={true}
-					class="whatsapp-btn rounded-full px-8 py-3 text-base font-medium"
+					class="whatsapp-btn-outline rounded-full bg-(--surface-container-lowest) px-8 py-3 text-base font-semibold"
+					aria-label="Demander le tarif sur WhatsApp"
 				>
-					Ou écrire sur WhatsApp
+					Demander le tarif
 				</WhatsAppCtaLink>
 			</div>
 			<p class="mt-4 text-sm text-(--secondary)">

@@ -1,7 +1,6 @@
 ---
 import { TUNNEL_IMMERSION_CTA_LABEL } from '../consts';
 import TunnelCtaLink from './TunnelCtaLink.astro';
-import WhatsAppCtaLink from './WhatsAppCtaLink.astro';
 
 const reveal =
 	'opacity-0 translate-y-4 transition duration-700 ease-out will-change-transform will-change-opacity motion-reduce:transition-none data-[revealed=true]:opacity-100 data-[revealed=true]:translate-y-0';
@@ -25,31 +24,24 @@ const reveal =
 				Prête à reconnecter avec ton corps ?
 			</h2>
 			<p class="mx-auto mt-6 max-w-2xl text-lg text-(--on-primary-container)">
-				Commence par tester le programme pendant 4 jours, gratuitement et sans engagement. Si tu préfères en
-				parler avant, réserve un échange ou pose une question rapide sur WhatsApp.
+				Commence par tester le programme pendant 4 jours, gratuitement et sans engagement.
 			</p>
-			<div class="mt-10 flex flex-col items-center justify-center gap-4">
+			<div class="mt-10 flex flex-col items-center justify-center gap-5">
 				<TunnelCtaLink
 					campaign="final-cta"
-					class="inline-flex w-full max-w-md items-center justify-center rounded-full bg-(--surface) px-10 py-5 text-lg font-bold text-(--primary) transition hover:bg-(--primary-fixed) sm:w-auto"
+					class="inline-flex w-full max-w-md items-center justify-center rounded-full bg-(--surface) px-6 py-5 text-lg font-bold whitespace-nowrap sm:px-10 text-(--primary) transition hover:bg-(--primary-fixed) sm:w-auto"
 				>
 					{TUNNEL_IMMERSION_CTA_LABEL}
 				</TunnelCtaLink>
-				<div class="flex w-full max-w-lg flex-col gap-3 sm:flex-row sm:justify-center">
+				<p class="text-base text-(--on-primary-container)">
+					Une question avant de te lancer ?
 					<a
 						href="#contact"
-						class="inline-flex flex-1 items-center justify-center rounded-full border border-(--on-primary)/35 px-8 py-3.5 text-base font-semibold text-(--on-primary) transition hover:bg-(--on-primary)/10"
+						class="font-semibold text-(--on-primary) underline decoration-(--on-primary)/40 underline-offset-4 transition hover:decoration-(--on-primary) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--on-primary)"
 					>
-						Échanger avant de commencer
+						Écris-moi sur WhatsApp
 					</a>
-					<WhatsAppCtaLink
-						campaign="final-cta"
-						showIcon={true}
-						class="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-(--on-primary)/25 px-8 py-3.5 text-base font-medium text-(--on-primary-container) transition hover:bg-(--on-primary)/10"
-					>
-						Question sur WhatsApp
-					</WhatsAppCtaLink>
-				</div>
+				</p>
 			</div>
 		</div>
 	</div>

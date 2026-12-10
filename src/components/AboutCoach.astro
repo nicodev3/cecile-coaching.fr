@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import coachImage from '../assets/cecile-coach-apa.webp';
 import { COACH_NAME } from '../consts';
-import WhatsAppCtaLink from './WhatsAppCtaLink.astro';
 
 const ytVideoId = 'tT4GFMTYE4k';
 const ytEmbedQuery =
@@ -47,14 +46,6 @@ const reveal =
 			<p class="leading-relaxed text-(--secondary)">
 			    Mon expérience m’a permis de construire ce programme en ligne qui respecte tes limites et tes besoins concrets. Nous allons avancer ensemble pour que tu retrouves de la confiance dans ton corps, sans pression ni performance, depuis chez toi !
 			</p>
-
-			<WhatsAppCtaLink
-				campaign="about-coach"
-				showIcon={true}
-				class="whatsapp-btn-outline rounded-full px-6 py-3 text-base font-semibold"
-			>
-				Me contacter sur WhatsApp
-			</WhatsAppCtaLink>
 
 			<div class="w-full pt-4">
 				<div
