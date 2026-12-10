@@ -30,6 +30,7 @@ const {
 	pubDate,
 	updatedDate,
 	heroImage,
+	heroImagePosition = 'center',
 	relatedPillars,
 	showQuizCta = false,
 	postId,
@@ -296,6 +297,7 @@ const blogPostingStructuredData = {
 									width={640}
 									height={640}
 									src={heroImage}
+									position={heroImagePosition}
 									alt={`${displayTitle} - article RE-FLOW par Cécile`}
 									class="size-full object-cover"
 									widths={[320, 480, 640]}

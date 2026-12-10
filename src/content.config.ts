@@ -15,6 +15,8 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: image().optional(),
+			/** Zone gardée au recadrage de l’image (valeur CSS object-position, ex. « top » pour un portrait). */
+			heroImagePosition: z.string().optional(),
 			/** Maillage SEO vers les pages piliers */
 			relatedPillars: z.array(z.enum(['apa', 'maladie-chronique', 'fatigue'])).optional(),
 			/** Affiche le pont de conversion vers l’auto-évaluation et l’offre. */

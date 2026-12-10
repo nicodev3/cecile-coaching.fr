@@ -5,6 +5,7 @@ description: "Un coach APA adapte le mouvement à la santé. Rôle, différences
 pubDate: 'Feb 22 2026'
 updatedDate: 'Dec 10 2026'
 heroImage: '../../assets/cecile-coach-apa.webp'
+heroImagePosition: 'top'
 showQuizCta: true
 relatedPillars:
   - apa
