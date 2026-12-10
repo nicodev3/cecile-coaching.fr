@@ -47,47 +47,50 @@ const reveal =
 
 		<ol class="relative mx-auto max-w-4xl space-y-8 sm:space-y-12">
 			<div
-				class="absolute top-10 bottom-10 left-[27px] w-[2px] bg-(--outline-variant) sm:left-1/2 sm:-translate-x-1/2"
+				class="absolute top-10 bottom-10 left-[27px] w-[2px] bg-(--primary)/20 sm:left-1/2 sm:-translate-x-1/2"
 				aria-hidden="true"
 			/>
 			{
-				steps.map((s, idx) => (
-					<li class="relative flex flex-col gap-6 sm:flex-row sm:items-stretch">
-						<!-- Colonne de gauche (vide en alternance ou contenu desc) -->
-						<div class={`flex-1 text-left sm:text-right sm:pr-12 ${idx % 2 === 1 ? 'sm:order-1 sm:hidden' : ''}`}>
-							<div class="hidden sm:block">
-								<h3 class="text-2xl font-medium text-(--primary)">{s.title}</h3>
-								<p class="mt-3 leading-relaxed text-(--on-surface-variant)">{s.desc}</p>
+				steps.map((s, idx) => {
+					const textLeft = idx % 2 === 0;
+					return (
+						<li class="relative grid grid-cols-1 gap-4 pl-20 sm:grid-cols-[1fr_auto_1fr] sm:items-start sm:gap-x-12 sm:gap-y-0 sm:pl-0">
+							<!-- Pastille sur l'axe central (à gauche en mobile) -->
+							<div
+								class:list={[
+									'z-10 absolute left-0 top-0 flex size-14 items-center justify-center rounded-full text-lg font-semibold shadow-sm ring-4 ring-(--surface-bright) sm:static sm:col-start-2 sm:row-start-1 sm:-mt-1',
+									s.badgeClass,
+								]}
+								aria-hidden="true"
+							>
+								{idx + 1}
 							</div>
-						</div>
-						
-						<!-- Badge central -->
-						<div
-							class:list={[
-								'z-10 absolute left-0 top-0 flex size-14 items-center justify-center rounded-full text-lg font-semibold shadow-sm sm:relative sm:-mt-1 sm:shrink-0',
-								s.badgeClass,
-								'ring-4 ring-(--surface-bright)'
-							]}
-							aria-hidden="true"
-						>
-							{idx + 1}
-						</div>
-						
-						<!-- Colonne de droite -->
-						<div class={`flex-1 pl-20 sm:pl-12 ${idx % 2 === 1 ? 'sm:order-3' : ''}`}>
-							<!-- Contenu desc en mobile pour le odd alignement, sinon sur desktop c’est dans la col opposée -->
-							<div class={idx % 2 === 0 ? 'sm:hidden' : ''}>
+
+							<!-- Titre et description : alternent de côté en desktop -->
+							<div
+								class:list={[
+									'sm:row-start-1',
+									textLeft ? 'sm:col-start-1 sm:text-right' : 'sm:col-start-3',
+								]}
+							>
 								<h3 class="text-2xl font-medium text-(--primary)">{s.title}</h3>
-								<p class="mt-2 text-sm leading-relaxed text-(--on-surface-variant) sm:text-base sm:mt-3">{s.desc}</p>
+								<p class="mt-2 text-sm leading-relaxed text-(--on-surface-variant) sm:mt-3 sm:text-base">
+									{s.desc}
+								</p>
 							</div>
-							
-							<!-- Bénéfice (toujours visible ici en mobile) -->
-							<div class="mt-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:mt-0">
+
+							<!-- Bénéfice : du côté opposé en desktop, sous le texte en mobile -->
+							<div
+								class:list={[
+									'rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:row-start-1',
+									textLeft ? 'sm:col-start-3' : 'sm:col-start-1',
+								]}
+							>
 								<p class="text-sm font-medium text-(--primary) italic">«&nbsp;{s.benefit}&nbsp;»</p>
 							</div>
-						</div>
-					</li>
-				))
+						</li>
+					);
+				})
 			}
 		</ol>
 	</div>

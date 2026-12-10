@@ -6,9 +6,11 @@ import TunnelCtaLink from "./TunnelCtaLink.astro";
 interface Props {
   /** Affiche l'appel vers l'immersion gratuite sous les avis (campagne UTM à fournir). */
   immersionCampaign?: string;
+  /** Masque les avis issus d'accompagnements en présentiel (à domicile, cours collectif). */
+  onlineOnly?: boolean;
 }
 
-const { immersionCampaign } = Astro.props;
+const { immersionCampaign, onlineOnly = false } = Astro.props;
 
 const testimonials = [
   {
@@ -37,6 +39,7 @@ const testimonials = [
   },
   {
     name: "Anne Sandrine Blanc",
+    inPerson: true,
     source: "Avis Google",
     quote:
       "Cécile a développé pour moi un programme parfaitement adapté et personnalisé qui répond absolument à mes attentes. Elle a pris le temps de m’écouter et de rechercher pour moi les exercices les plus pertinents. Le soin qu’elle a mis à la préparation du programme est très important. J’ai à ma disposition plusieurs modules que je peux effectuer séparément ou combinés selon le temps que je peux consacrer et ce que j’ai décidé de travailler. Cécile est venue à la maison me montrer chaque exercice en détail et les vidéos de support sont très bien faites, faciles à utiliser et permettent de réaliser les exercices en suivant chaque mouvement à l’écran. C’est extrêmement bien fait et les différents liens sont super fluides pour ne pas perdre de temps à chercher ce que l’on veut visionner. On peut suivre la séance entière à l’écran si on veut. Le support pdf permet en plus de se repérer à l’avance et faire son choix au coup par coup ou pour la semaine si on veut. J’adore son dynamisme qui donne de l’énergie et sa présence virtuelle avec sa voix qui encourage est vraiment sympa :) Un grand merci à Cécile !",
@@ -49,17 +52,23 @@ const testimonials = [
   },
   {
     name: "Emmanuel",
+    inPerson: true,
     source: "",
     quote:
       "Je souhaite également profiter de ce message pour souligner la grande qualité du travail fourni par Cécile : son application, son attention pour chacun d’entre nous et, plus globalement, sa bienveillance et son professionnalisme que je trouve absolument remarquables.",
   },
   {
     name: "Emmanuel",
+    inPerson: true,
     source: "",
     quote:
       "Le groupe compte environ une dizaine de personnes, avec des situations et des niveaux différents. Malgré cela, Cécile parvient toujours à adapter son accompagnement, avec le sourire, un mot juste et une vigilance constante. Même si, je l’avoue, je ne suis pas toujours ravi d’y aller avant le cours, je constate à quel point cette activité m’est bénéfique. C’est suffisamment rare, au regard de certaines expériences passées, pour que je tienne à le souligner.",
   },
 ];
+
+const shownTestimonials = onlineOnly
+  ? testimonials.filter((t) => !("inPerson" in t && t.inPerson))
+  : testimonials;
 
 const reveal =
   "opacity-0 translate-y-4 transition duration-700 ease-out will-change-transform will-change-opacity motion-reduce:transition-none data-[revealed=true]:opacity-100 data-[revealed=true]:translate-y-0";
@@ -80,7 +89,11 @@ const reveal =
       Ce que disent les personnes accompagnées par Cécile
     </h2>
     <p class="mx-auto mt-4 mb-12 max-w-2xl px-2 text-center text-lg leading-relaxed text-(--on-surface-body) text-pretty">
-      Leurs mots, tels quels&nbsp;: en ligne, à domicile ou en cours collectif.
+      {
+        onlineOnly
+          ? "Leurs mots, tels quels."
+          : "Leurs mots, tels quels : en ligne, à domicile ou en cours collectif."
+      }
     </p>
 
     <div class="relative" data-testimonials-carousel>
@@ -92,7 +105,7 @@ const reveal =
         tabindex="0"
       >
         {
-          testimonials.map((t) => (
+          shownTestimonials.map((t) => (
             <figure
               class="flex w-full shrink-0 snap-center flex-col justify-between rounded-2xl bg-(--surface-container-lowest) p-6 shadow-sm ring-1 ring-black/5 sm:p-8 md:w-[calc((100%-2rem)/2)] md:snap-start lg:w-[calc((100%-4rem)/3)]"
               data-carousel-slide
