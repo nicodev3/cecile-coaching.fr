@@ -5,8 +5,8 @@ export const TUNNEL_ENTRY_PATH = '/';
 export const QUIZ_PATH = '/quiz';
 export const QUIZ_URL = `${TUNNEL_ORIGIN}${QUIZ_PATH}`;
 
-/** Calendrier de prise de rendez-vous avec Cécile (GoHighLevel). */
-export const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/dJzUTOt5Rfugql6aVt4K';
+/** Calendrier « 1er RDV » de Cécile (GoHighLevel). Les mails du quiz utilisent « Bilan Quizz ». */
+export const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/ZTApDuE0gkZlCd9uJdzo';
 
 const UTM_SOURCE = 'cecilecoaching.fr';
 const UTM_MEDIUM = 'referral';
