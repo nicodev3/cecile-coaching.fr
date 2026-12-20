@@ -35,6 +35,37 @@ const cycle = [
 	},
 ];
 
+// Dès md : un cercle au centre, une étape à chaque « coin » (45°), les textes de part et d’autre.
+// Coordonnées dans un viewBox de 100, angles en degrés, sens horaire.
+const RING_RADIUS = 46;
+const ringPoint = (angle: number, radius = RING_RADIUS) => {
+	const rad = (angle * Math.PI) / 180;
+	return `${(50 + radius * Math.cos(rad)).toFixed(2)} ${(50 + radius * Math.sin(rad)).toFixed(2)}`;
+};
+// Un arc fléché entre deux étapes, qui s’arrête avant les pastilles.
+const ringArcs = [225, 315, 45, 135].map((from) => {
+	const start = from + 20;
+	const tip = from + 69;
+	const base = tip - 8;
+	return {
+		line: `M${ringPoint(start)}A${RING_RADIUS} ${RING_RADIUS} 0 0 1 ${ringPoint(base)}`,
+		head: `M${ringPoint(tip)}L${ringPoint(base, RING_RADIUS + 3.6)}L${ringPoint(base, RING_RADIUS - 3.6)}Z`,
+	};
+});
+// 50 % ± 46 × cos 45° : même hauteur que le centre des textes (voir auto-rows).
+const ringNodes = [
+	'left-[17.5%] top-[17.5%]',
+	'left-[82.5%] top-[17.5%]',
+	'left-[82.5%] top-[82.5%]',
+	'left-[17.5%] top-[82.5%]',
+];
+const ringTextPosition = [
+	'md:justify-self-end md:text-right',
+	'',
+	'md:order-4',
+	'md:order-3 md:justify-self-end md:text-right',
+];
+
 const pillars = [
 	{
 		title: 'Selon ton énergie',
@@ -84,24 +115,25 @@ const reveal =
 			<div class="rounded-xl bg-(--surface-container) p-6 sm:p-8">
 				<h3 class="mb-8 text-2xl text-(--primary)">Le cercle vicieux du déconditionnement physique</h3>
 				<div class="relative">
+					<!-- L’écart entre les colonnes réserve la place du cercle : 16rem (20rem dès lg) + marges. -->
 					<ol
-						class="grid gap-8 sm:grid-cols-2 sm:gap-x-16 sm:gap-y-10"
+						class="grid gap-8 md:auto-rows-[minmax(10.4rem,1fr)] md:grid-cols-2 md:items-center md:gap-x-[18.5rem] md:gap-y-0 lg:auto-rows-[minmax(13rem,1fr)] lg:gap-x-[24rem]"
 						aria-label="Étapes du cercle vicieux du déconditionnement physique, qui se répètent en boucle"
 					>
 						{
 							cycle.map((item, i) => (
-								<li class={`relative flex flex-col gap-2 border-t border-(--outline-variant)/35 pt-6 sm:border-t-0 sm:pt-0 ${i === 2 ? 'sm:order-4' : ''} ${i === 3 ? 'sm:order-3' : ''}`}>
-									<div class="flex items-start gap-3">
-										<span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-(--primary)/10" aria-hidden="true">
+								<li class={`relative flex flex-col gap-2 border-t border-(--outline-variant)/35 pt-6 md:block md:max-w-xs md:border-t-0 md:pt-0 ${ringTextPosition[i]}`}>
+									<div class="flex items-center gap-3 md:block">
+										<span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-(--primary)/10 md:hidden" aria-hidden="true">
 											<item.icon class="size-5 text-(--on-surface-accent)" stroke-width={1.75} />
 										</span>
-										<p class="text-base font-semibold text-(--primary)">
+										<p class="text-base font-semibold text-(--primary) lg:text-lg">
 											<span class="mr-1 text-(--on-surface-accent)">{i + 1}.</span>{item.title}
 										</p>
 									</div>
-									<p class="pl-[3.25rem] text-base leading-relaxed text-(--secondary) sm:pl-0">{item.desc}</p>
+									<p class="pl-[3.25rem] text-base leading-relaxed text-(--secondary) md:mt-1 md:pl-0 md:text-sm md:leading-relaxed lg:text-base lg:leading-relaxed">{item.desc}</p>
 									{i < cycle.length - 1 && (
-										<span class="absolute top-full left-1/2 z-10 flex size-8 -translate-x-1/2 items-center justify-center text-(--primary) sm:hidden" aria-hidden="true">
+										<span class="absolute top-full left-1/2 z-10 flex size-8 -translate-x-1/2 items-center justify-center text-(--primary) md:hidden" aria-hidden="true">
 											<ArrowDown class="size-5" stroke-width={2.5} />
 										</span>
 									)}
@@ -110,15 +142,31 @@ const reveal =
 						}
 					</ol>
 
-					<!-- Boucle centrale (desktop) : quatre flèches en arc, sens horaire -->
-				<div class="pointer-events-none absolute top-1/2 left-1/2 hidden size-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-(--surface-container) sm:flex" aria-hidden="true">
-					<svg viewBox="-50 -50 100 100" class="absolute inset-0 size-full text-(--primary)"><circle r="40" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><path d="M11.0 -38.5A40 40 0 0 1 35.3 -18.8M38.5 11.0A40 40 0 0 1 18.8 35.3M-11.0 38.5A40 40 0 0 1 -35.3 18.8M-38.5 -11.0A40 40 0 0 1 -18.8 -35.3" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/><path d="M39.5 -10.8L29.6 -16.8L40.1 -22.5ZM10.8 39.5L16.8 29.6L22.5 40.1ZM-39.5 10.8L-29.6 16.8L-40.1 22.5ZM-10.8 -39.5L-16.8 -29.6L-22.5 -40.1Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-					<span class="relative flex size-12 items-center justify-center rounded-full bg-(--primary)/10 text-(--primary)">
-						<RefreshCw class="size-6" stroke-width={1.75} />
-					</span>
-				</div>
+					<div class="pointer-events-none absolute top-1/2 left-1/2 hidden size-64 -translate-x-1/2 -translate-y-1/2 text-(--primary) md:block lg:size-80" aria-hidden="true">
+						<svg viewBox="0 0 100 100" class="absolute inset-0 size-full overflow-visible">
+							{
+								ringArcs.map((arc) => (
+									<>
+										<path d={arc.line} fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+										<path d={arc.head} fill="currentColor" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round" />
+									</>
+								))
+							}
+						</svg>
+						{
+							cycle.map((item, i) => (
+								<span class={`absolute flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-(--primary) text-white lg:size-16 ${ringNodes[i]}`}>
+									<item.icon class="size-6 lg:size-7" stroke-width={1.75} />
+								</span>
+							))
+						}
+						<p class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center text-sm leading-snug font-semibold lg:text-base">
+							<RefreshCw class="size-6 lg:size-7" stroke-width={1.75} />
+							<span>Et ça<br />recommence</span>
+						</p>
+					</div>
 
-				<p class="mt-8 flex items-center justify-center gap-2 text-sm font-semibold text-(--primary) sm:hidden" aria-hidden="true">
+					<p class="mt-8 flex items-center justify-center gap-2 text-sm font-semibold text-(--primary) md:hidden" aria-hidden="true">
 						<RefreshCw class="size-4" stroke-width={2.5} /> Et ça recommence
 					</p>
 				</div>
