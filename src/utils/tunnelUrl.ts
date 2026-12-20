@@ -5,17 +5,28 @@ export const TUNNEL_ENTRY_PATH = '/';
 export const QUIZ_PATH = '/quiz';
 export const QUIZ_URL = `${TUNNEL_ORIGIN}${QUIZ_PATH}`;
 
+/** Calendrier de prise de rendez-vous avec Cécile (GoHighLevel). */
+export const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/dJzUTOt5Rfugql6aVt4K';
+
 const UTM_SOURCE = 'cecilecoaching.fr';
 const UTM_MEDIUM = 'referral';
+
+const withUtm = (url: URL, campaign: string): string => {
+	url.searchParams.set('utm_source', UTM_SOURCE);
+	url.searchParams.set('utm_medium', UTM_MEDIUM);
+	url.searchParams.set('utm_campaign', campaign);
+	return url.toString();
+};
 
 /**
  * URL d’entrée du tunnel avec UTM pour l’attribution côté GHL.
  * @param campaign identifiant court (ex. hero, final-cta, pillar-apa)
  */
 export function tunnelEntryUrl(campaign: string, path = TUNNEL_ENTRY_PATH): string {
-	const base = new URL(path, `${TUNNEL_ORIGIN}/`);
-	base.searchParams.set('utm_source', UTM_SOURCE);
-	base.searchParams.set('utm_medium', UTM_MEDIUM);
-	base.searchParams.set('utm_campaign', campaign);
-	return base.toString();
+	return withUtm(new URL(path, `${TUNNEL_ORIGIN}/`), campaign);
+}
+
+/** URL du calendrier avec UTM. Même convention de `campaign` que `tunnelEntryUrl`. */
+export function bookingUrl(campaign: string): string {
+	return withUtm(new URL(BOOKING_URL), campaign);
 }

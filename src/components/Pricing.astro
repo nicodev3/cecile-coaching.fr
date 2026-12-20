@@ -1,8 +1,8 @@
 ---
 import { CalendarDays, Laptop, WalletCards } from '@lucide/astro';
 import { TUNNEL_IMMERSION_CTA_LABEL } from '../consts';
+import BookingCtaLink from './BookingCtaLink.astro';
 import TunnelCtaLink from './TunnelCtaLink.astro';
-import WhatsAppCtaLink from './WhatsAppCtaLink.astro';
 
 const reveal =
 	'opacity-0 translate-y-4 transition duration-700 ease-out will-change-transform will-change-opacity motion-reduce:transition-none data-[revealed=true]:opacity-100 data-[revealed=true]:translate-y-0';
@@ -46,15 +46,15 @@ const reveal =
 					Tarif
 				</dt>
 				<dd class="mt-2 text-2xl font-semibold text-(--primary)">Tarif personnalisé</dd>
-				<dd class="mt-1 text-sm text-(--secondary) text-pretty">Montant et paiement expliqués lors d’un échange gratuit</dd>
+				<dd class="mt-1 text-sm text-(--secondary) text-pretty">Montant et paiement expliqués pendant un rendez-vous gratuit</dd>
 			</div>
 		</dl>
 
 		<div class="mx-auto mt-10 max-w-2xl rounded-2xl bg-(--sage)/25 p-6 text-center sm:p-8">
-			<p class="text-lg font-semibold text-(--primary)">Tu veux connaître le tarif avant de t’engager ?</p>
+			<p class="text-lg font-semibold text-(--primary)">Envie d’en parler avant de t’engager ?</p>
 			<p class="mt-2 text-(--secondary)">
-				Un message suffit : on regarde ta situation et je te réponds clairement, sans pression. Et si tu
-				préfères essayer d’abord, l’immersion de 4 jours est gratuite.
+				Prenons rendez-vous : on regarde ta situation et je t’explique le programme et le tarif, sans pression.
+				Et si tu préfères essayer d’abord, l’immersion de 4 jours est gratuite.
 			</p>
 			<div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
 				<TunnelCtaLink
@@ -63,14 +63,13 @@ const reveal =
 				>
 					{TUNNEL_IMMERSION_CTA_LABEL}
 				</TunnelCtaLink>
-				<WhatsAppCtaLink
+				<BookingCtaLink
 					campaign="pricing"
 					showIcon={true}
-					class="whatsapp-btn-outline rounded-full bg-(--surface-container-lowest) px-8 py-3 text-base font-semibold"
-					aria-label="Demander le tarif sur WhatsApp"
+					class="inline-flex items-center justify-center rounded-full border border-(--primary) bg-(--surface-container-lowest) px-8 py-3 text-base font-semibold text-(--primary) transition hover:bg-(--surface-container) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)"
 				>
-					Demander le tarif
-				</WhatsAppCtaLink>
+					Prendre rendez-vous
+				</BookingCtaLink>
 			</div>
 			<p class="mt-4 text-sm text-(--secondary)">
 				<a

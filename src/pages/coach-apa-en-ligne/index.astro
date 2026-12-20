@@ -3,13 +3,13 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import coachImage from '../../assets/cecile-coach-apa.webp';
 import heroImage from '../../assets/coach-apa-hero.png';
+import BookingCtaLink from '../../components/BookingCtaLink.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import QuizCtaLink from '../../components/QuizCtaLink.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import TunnelCtaLink from '../../components/TunnelCtaLink.astro';
 import WhatsAppCtaLink from '../../components/WhatsAppCtaLink.astro';
-import { offerCtaEvent } from '../../config/analyticsEvents';
 
 const title = 'Coach APA en ligne : séances visio | RE-FLOW';
 const description =
@@ -26,7 +26,7 @@ const faqs = [
 	},
 	{
 		q: 'Quel est le tarif et peut-on payer en plusieurs fois ?',
-		a: 'Le tarif est communiqué sur demande, avec les modalités de l’accompagnement. Un paiement en 2 ou 3 fois est possible. Cécile t’explique ces conditions lors de votre échange, avant toute inscription.',
+		a: 'Cécile te présente le tarif et les modalités pendant votre rendez-vous, gratuit et sans engagement, avant toute inscription. Un paiement en 2 ou 3 fois est possible.',
 	},
 	{
 		q: 'Et si je suis trop fatiguée ou si je manque une séance ?',
@@ -131,13 +131,12 @@ const faqStructuredData = {
 							Des séances en visio avec Cécile Cichosz, coach sportive diplômée d’État et certifiée APA. Un accompagnement doux et progressif, depuis chez toi, pour les femmes vivant avec une maladie chronique, une fatigue ou des douleurs.
 						</p>
 						<div class="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-							<a
-								href="/contact/"
-								data-umami-event={offerCtaEvent('coach-apa-en-ligne-hero')}
+							<BookingCtaLink
+								campaign="coach-apa-en-ligne-hero"
 								class="inline-flex items-center justify-center rounded-full bg-(--primary) px-7 py-3 text-base font-medium text-(--on-primary) transition hover:bg-(--primary-container) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)"
 							>
-								Demander un échange avec Cécile
-							</a>
+								Prendre rendez-vous avec Cécile
+							</BookingCtaLink>
 							<QuizCtaLink
 								campaign="coach-apa-en-ligne"
 								class="inline-flex items-center justify-center rounded-full border-2 border-(--primary) bg-(--surface-container-lowest) px-7 py-3 text-base font-medium text-(--primary) transition hover:bg-(--surface-container) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)"
@@ -146,7 +145,7 @@ const faqStructuredData = {
 							</QuizCtaLink>
 						</div>
 						<p class="mt-3 text-sm leading-relaxed text-(--secondary)">
-							Le contact se fait sur WhatsApp. Cécile te répond pour organiser un échange gratuit, sans engagement.
+							Tu choisis un créneau dans l’agenda de Cécile. Le rendez-vous est gratuit et sans engagement.
 						</p>
 					</div>
 				</div>
@@ -225,7 +224,7 @@ const faqStructuredData = {
 					<ol class="space-y-5">
 						<li class="rounded-2xl border border-(--primary)/15 bg-white/70 p-5">
 							<h3 class="!mt-0">1. Faire connaissance et vérifier si le programme convient</h3>
-							<p class="!mb-0">Tu envoies un message à Cécile sur WhatsApp. Lors de votre échange, Cécile prend le temps de comprendre tes besoins, tes contraintes, ton énergie et tes objectifs. Vous précisez le cadre de l’accompagnement, les conditions et le tarif avant de décider de commencer.</p>
+							<p class="!mb-0">Tu choisis un créneau dans l’agenda de Cécile. Pendant ce rendez-vous gratuit, elle prend le temps de comprendre tes besoins, tes contraintes, ton énergie et tes objectifs. Vous précisez le cadre de l’accompagnement, les conditions et le tarif avant de décider de commencer.</p>
 						</li>
 						<li class="rounded-2xl border border-(--primary)/15 bg-white/70 p-5">
 							<h3 class="!mt-0">2. Définir ton point de départ</h3>
@@ -247,10 +246,10 @@ const faqStructuredData = {
 						<li><strong>Durée&nbsp;:</strong> 4 mois, soit 16 semaines d’accompagnement.</li>
 						<li><strong>À prévoir&nbsp;:</strong> une connexion Internet et un téléphone, une tablette ou un ordinateur pour les vidéos et les rendez-vous en visio. Le matériel des exercices est précisé avec Cécile avant de t’équiper.</li>
 						<li><strong>Disponibilités&nbsp;:</strong> des temps de pratique en autonomie et un point individuel hebdomadaire. Les séances collectives peuvent être suivies en replay.</li>
-						<li><strong>Tarif sur demande&nbsp;:</strong> Cécile te communique le prix et les modalités avant toute inscription. Le paiement en 2 ou 3 fois est possible.</li>
+						<li><strong>Tarif&nbsp;:</strong> Cécile te le présente pendant un rendez-vous gratuit, avant toute inscription. Le paiement en 2 ou 3 fois est possible.</li>
 					</ul>
-					<a href="/contact/" data-umami-event={offerCtaEvent('coach-apa-en-ligne-programme')} class="inline-flex items-center justify-center rounded-full bg-(--primary) px-6 py-3 font-semibold !text-white !no-underline transition hover:bg-(--plum-ink) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)">Demander le tarif et un échange</a>
-					<p class="!mt-4 !mb-0 text-sm">Sur WhatsApp, tu peux présenter ta situation et poser tes questions. Sans engagement.</p>
+					<BookingCtaLink campaign="coach-apa-en-ligne-programme" class="inline-flex items-center justify-center rounded-full bg-(--primary) px-6 py-3 font-semibold !text-white !no-underline transition hover:bg-(--plum-ink) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)">Prendre rendez-vous</BookingCtaLink>
+					<p class="!mt-4 !mb-0 text-sm">Tu choisis un créneau dans l’agenda de Cécile. C’est gratuit et sans engagement.</p>
 				</section>
 
 				<h2>Dans quelles situations ce coaching adapté en ligne peut-il aider ?</h2>
@@ -345,13 +344,12 @@ const faqStructuredData = {
 					accompagnement sportif adapté en ligne peut te correspondre.
 				</p>
 				<div class="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
-					<a
-						href="/contact/"
-						data-umami-event={offerCtaEvent('coach-apa-en-ligne-final')}
+					<BookingCtaLink
+						campaign="coach-apa-en-ligne-final"
 						class="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3 text-base font-semibold text-(--on-surface) shadow-sm transition hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
 					>
-						Demander un échange avec Cécile
-					</a>
+						Prendre rendez-vous avec Cécile
+					</BookingCtaLink>
 					<TunnelCtaLink
 						campaign="coach-apa-en-ligne"
 						class="inline-flex items-center justify-center rounded-2xl border-2 border-white/80 px-6 py-3 text-base font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -366,7 +364,7 @@ const faqStructuredData = {
 						Écrire sur WhatsApp
 					</WhatsAppCtaLink>
 				</div>
-				<p class="mt-4 text-sm text-white/90">Écris à Cécile sur WhatsApp pour envoyer ta demande. Elle te répond pour organiser votre échange gratuit.</p>
+				<p class="mt-4 text-sm text-white/90">Le rendez-vous est gratuit et sans engagement. Une simple question ? Écris à Cécile sur WhatsApp.</p>
 			</div>
 
 			<style is:global>

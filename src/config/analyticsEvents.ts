@@ -32,4 +32,5 @@ export const quizQuestionAnsweredEvent = (questionNumber: number) =>
 export const quizCtaEvent = (campaign: string) => campaignEvent('quiz_cta_', campaign);
 export const offerCtaEvent = (campaign: string) => campaignEvent('offer_cta_', campaign);
 export const tunnelCtaEvent = (campaign: string) => campaignEvent('tunnel_cta_', campaign);
+export const bookingCtaEvent = (campaign: string) => campaignEvent('booking_cta_', campaign);
 export const whatsappCtaEvent = (campaign: string) => campaignEvent('whatsapp_cta_', campaign);

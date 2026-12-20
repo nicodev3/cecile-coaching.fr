@@ -129,7 +129,7 @@ Pour une comparaison plus détaillée, consulte aussi l’article [kiné, coach 
 
 ---
 
-> **Envie d’en parler avec Cécile ?** Un échange gratuit, en visio et sans engagement, suffit pour voir si l’accompagnement correspond à ta situation. [Réserver un échange](/contact/) ou [découvrir le coaching en ligne](/coach-apa-en-ligne/).
+> **Envie d’en parler avec Cécile ?** Un échange gratuit, en visio et sans engagement, suffit pour voir si l’accompagnement correspond à ta situation. [Réserver un échange](https://api.leadconnectorhq.com/widget/booking/dJzUTOt5Rfugql6aVt4K?utm_source=cecilecoaching.fr&utm_medium=referral&utm_campaign=blog-coach-apa) ou [découvrir le coaching en ligne](/coach-apa-en-ligne/).
 
 ## Comment se déroule un accompagnement avec un coach APA ?
 

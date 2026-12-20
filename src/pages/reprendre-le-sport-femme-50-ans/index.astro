@@ -4,19 +4,13 @@ import { getImage, Image } from 'astro:assets';
 import { Check, X } from '@lucide/astro';
 import coachImage from '../../assets/cecile-coach-apa.webp';
 import heroImage from '../../assets/guide-apa-photo.jpg';
+import BookingCtaLink from '../../components/BookingCtaLink.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import TunnelCtaLink from '../../components/TunnelCtaLink.astro';
-import WhatsAppCtaLink from '../../components/WhatsAppCtaLink.astro';
 import { TUNNEL_IMMERSION_CTA_LABEL } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
-/**
- * Prix affiché sur la page, par exemple « 1 000 € ».
- * Tant qu’il vaut null, la page invite à demander le tarif sur WhatsApp.
- */
-const tarif: string | null = null;
 
 const campaign = 'reprise-50-ans';
 const title = 'Reprendre le sport à 50 ans : programme femme | RE-FLOW';
@@ -126,9 +120,7 @@ const faqs = [
 	},
 	{
 		q: 'Combien coûte RE-FLOW ?',
-		a: tarif
-			? `Le programme complet de 4 mois coûte ${tarif}. Tu peux payer en 2 ou 3 fois.`
-			: 'Envoie un message à Cécile sur WhatsApp : elle t’indique le tarif et les modalités avant toute inscription. Tu peux payer en 2 ou 3 fois.',
+		a: 'Cécile te présente le tarif et les modalités pendant votre rendez-vous, gratuit et sans engagement, avant toute inscription. Tu peux payer en 2 ou 3 fois.',
 	},
 ];
 
@@ -184,9 +176,9 @@ const structuredData = [
 const h2 = 'text-3xl text-(--primary) text-balance sm:text-4xl';
 const btnPrimary =
 	'inline-flex items-center justify-center rounded-full bg-(--primary) px-8 py-4 text-base font-medium text-(--on-primary) transition hover:bg-(--primary-container) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)';
-const btnWhatsapp =
-	'whatsapp-btn-outline rounded-full bg-(--surface-container-lowest) px-8 py-4 text-base font-medium';
-const tarifCta = tarif ? 'Poser une question à Cécile' : 'Demander le tarif';
+const btnOutline =
+	'inline-flex items-center justify-center rounded-full border border-(--primary) bg-(--surface-container-lowest) px-8 py-4 text-base font-medium text-(--primary) transition hover:bg-(--surface-container) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)';
+const rdvCta = 'Prendre rendez-vous';
 ---
 
 <BaseLayout title={title} description={description} structuredData={structuredData}>
@@ -218,14 +210,12 @@ const tarifCta = tarif ? 'Poser une question à Cécile' : 'Demander le tarif';
 						<TunnelCtaLink campaign={`${campaign}-hero`} class={btnPrimary}>
 							{TUNNEL_IMMERSION_CTA_LABEL}
 						</TunnelCtaLink>
-						<WhatsAppCtaLink campaign={`${campaign}-hero`} showIcon={true} class={btnWhatsapp}>
-							{tarifCta}
-						</WhatsAppCtaLink>
+						<BookingCtaLink campaign={`${campaign}-hero`} showIcon={true} class={btnOutline}>
+							{rdvCta}
+						</BookingCtaLink>
 					</div>
 					<p class="mt-4 text-sm leading-relaxed text-(--secondary)">
-						L’immersion est offerte et sans engagement. Le programme de 4 mois est payant{
-							tarif ? `\u00a0: ${tarif}, en 2 ou 3 fois si tu veux` : ''
-						}.
+						L’immersion est offerte et sans engagement. Le programme de 4 mois est payant.
 					</p>
 				</div>
 				<Image
@@ -422,24 +412,16 @@ const tarifCta = tarif ? 'Poser une question à Cécile' : 'Demander le tarif';
 	<section id="tarif" class="bg-(--sage)/25 px-4 py-16 sm:px-10 sm:py-20 lg:px-16" aria-labelledby="tarif-title">
 		<div class="mx-auto max-w-2xl text-center">
 			<h2 id="tarif-title" class={h2}>
-				{tarif ? `${tarif} pour 4 mois d’accompagnement` : 'Le tarif, avant toute décision'}
+				Parlons-en avant toute décision
 			</h2>
 			<p class="mt-5 text-lg leading-relaxed text-(--on-surface-body) text-pretty">
-				{
-					tarif
-						? 'Les 48 séances, les rendez-vous individuels, les séances collectives, le suivi et les deux bilans sont compris.'
-						: 'Un message suffit pour le connaître. Cécile te répond avec le prix du programme complet et les modalités, avant toute inscription.'
-				}
-				{' '}Tu peux payer en 2 ou 3 fois.
+				Pendant un rendez-vous gratuit, Cécile prend le temps de comprendre ta situation. Elle te présente
+				ensuite le programme, le tarif et les modalités. Tu peux payer en 2 ou 3 fois.
 			</p>
 			<div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-				<WhatsAppCtaLink
-					campaign={`${campaign}-tarif`}
-					showIcon={true}
-					class="whatsapp-btn rounded-full px-8 py-4 text-base font-medium"
-				>
-					{tarifCta}
-				</WhatsAppCtaLink>
+				<BookingCtaLink campaign={`${campaign}-tarif`} showIcon={true} class={btnPrimary}>
+					{rdvCta}
+				</BookingCtaLink>
 			</div>
 		</div>
 	</section>

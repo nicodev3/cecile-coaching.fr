@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import BookingCtaLink from './BookingCtaLink.astro';
 import WhatsAppCtaLink from './WhatsAppCtaLink.astro';
 import { PILLARS_BY_KEY, type PillarKey } from '../data/pillars';
 import { tieFrenchPunctuation } from '../utils/frenchTypography';
@@ -70,14 +71,14 @@ function postMeta(post: CollectionEntry<'blog'>) {
 	<div class="rounded-2xl border border-(--plum)/15 bg-(--surface-container) p-6">
 		<h2 class="mb-4 text-2xl text-(--primary)">Besoin d’un conseil ?</h2>
 		<p class="mb-6 text-(--on-surface-variant)">
-			Échange gratuit à distance pour voir si l’accompagnement RE-FLOW correspond à ta situation.
+			Rendez-vous gratuit à distance pour voir si l’accompagnement RE-FLOW correspond à ta situation.
 		</p>
-		<a
-			href="/contact/"
+		<BookingCtaLink
+			campaign="blog-sidebar"
 			class="inline-flex w-full items-center justify-center rounded-full border border-(--primary) px-6 py-3 text-sm font-semibold text-(--primary) transition hover:bg-(--primary) hover:text-(--on-primary) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)"
 		>
-			Réserver un échange en ligne
-		</a>
+			Prendre rendez-vous
+		</BookingCtaLink>
 		<WhatsAppCtaLink
 			campaign="blog-sidebar"
 			showIcon={true}
