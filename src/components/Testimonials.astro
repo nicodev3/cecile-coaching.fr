@@ -8,9 +8,11 @@ interface Props {
   immersionCampaign?: string;
   /** Masque les avis issus d'accompagnements en présentiel (à domicile, cours collectif). */
   onlineOnly?: boolean;
+  /** N’affiche que les avis de ces personnes. */
+  names?: string[];
 }
 
-const { immersionCampaign, onlineOnly = false } = Astro.props;
+const { immersionCampaign, onlineOnly = false, names } = Astro.props;
 
 const testimonials = [
   {
@@ -66,9 +68,11 @@ const testimonials = [
   },
 ];
 
-const shownTestimonials = onlineOnly
-  ? testimonials.filter((t) => !("inPerson" in t && t.inPerson))
-  : testimonials;
+const shownTestimonials = testimonials.filter(
+  (t) =>
+    (!onlineOnly || !("inPerson" in t && t.inPerson)) &&
+    (!names || names.includes(t.name)),
+);
 
 const reveal =
   "opacity-0 translate-y-4 transition duration-700 ease-out will-change-transform will-change-opacity motion-reduce:transition-none data-[revealed=true]:opacity-100 data-[revealed=true]:translate-y-0";
@@ -90,7 +94,7 @@ const reveal =
     </h2>
     <p class="mx-auto mt-4 mb-12 max-w-2xl px-2 text-center text-lg leading-relaxed text-(--on-surface-body) text-pretty">
       {
-        onlineOnly
+        onlineOnly || names
           ? "Leurs mots, tels quels."
           : "Leurs mots, tels quels : en ligne, à domicile ou en cours collectif."
       }

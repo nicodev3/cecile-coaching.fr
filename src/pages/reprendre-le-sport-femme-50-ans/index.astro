@@ -1,0 +1,486 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage, Image } from 'astro:assets';
+import { Check, X } from '@lucide/astro';
+import coachImage from '../../assets/cecile-coach-apa.webp';
+import heroImage from '../../assets/guide-apa-photo.jpg';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import TunnelCtaLink from '../../components/TunnelCtaLink.astro';
+import WhatsAppCtaLink from '../../components/WhatsAppCtaLink.astro';
+import { TUNNEL_IMMERSION_CTA_LABEL } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+/**
+ * Prix affiché sur la page, par exemple « 1 000 € ».
+ * Tant qu’il vaut null, la page invite à demander le tarif sur WhatsApp.
+ */
+const tarif: string | null = null;
+
+const campaign = 'reprise-50-ans';
+const title = 'Reprendre le sport à 50 ans : programme femme | RE-FLOW';
+const description =
+	'Programme en ligne de 4 mois pour les femmes de 45 à 60 ans qui reprennent le sport après des années d’arrêt : 3 séances de 30 min et un suivi chaque semaine.';
+
+const situations = [
+	{
+		title: 'Les escaliers',
+		text: 'Deux étages, et il faut reprendre son souffle avant de parler.',
+	},
+	{
+		title: 'Les courses',
+		text: 'Les sacs semblent plus lourds. On fait deux voyages au lieu d’un.',
+	},
+	{
+		title: 'Le matin',
+		text: 'Après des journées assises, le corps met du temps à se déverrouiller.',
+	},
+	{
+		title: 'Les reprises',
+		text: 'Motivée en septembre, arrêtée en octobre. Et l’impression d’avoir encore échoué.',
+	},
+];
+
+/** Transcription de la vidéo, à partir de ses sous-titres. */
+const transcription = [
+	'« Je ne peux pas faire de sport à la maison parce que je n’ai pas de matériel. » Tu as une porte ? Donc tu as du matériel. Aujourd’hui, je te propose des étirements avec le cadre de la porte.',
+	'Pour étirer l’avant du corps, place tes coudes à angle droit et pose tes avant-bras sur le cadre, les coudes à la hauteur des épaules. Chasse légèrement les pieds vers l’arrière et propulse le buste en avant. Tu sens tes omoplates se rapprocher.',
+	'Ensuite, l’arrière du corps. Tu agrippes le cadre de la porte avec les mains et tu propulses le coccyx loin derrière, le dos tout rond.',
+	'Pour étirer le côté droit, tu agrippes le cadre avec la main gauche, tu tends le bras droit dans les airs et tu propulses les hanches à droite. Si tu veux plus d’étirement, tu croises la jambe droite devant la jambe gauche et tu vas chercher loin sur le côté avec les côtes. Attention à ne pas lâcher le cadre de la porte ! Ensuite, même chose de l’autre côté.',
+	'Et si jamais tu penses que les étirements, c’est uniquement pour les chats, c’est que tu as besoin de moi.',
+];
+
+const inclus = [
+	{
+		title: '3 séances vidéo par semaine',
+		text: 'Environ 30 minutes chacune, chez toi, à l’heure qui t’arrange. 48 séances en tout.',
+	},
+	{
+		title: 'Un rendez-vous individuel chaque semaine',
+		text: 'En visio avec Cécile, pour faire le point et ajuster la suite. C’est ce qui aide à tenir.',
+	},
+	{
+		title: 'Une séance collective tous les 15 jours',
+		text: 'Sur Zoom, en direct ou en replay.',
+	},
+	{
+		title: 'Un suivi sur WhatsApp',
+		text: 'Pour poser une question entre deux rendez-vous, sans attendre la semaine suivante.',
+	},
+];
+
+const etapes = [
+	{
+		title: 'Au départ : savoir où tu en es',
+		text: 'Un bilan forme avec Cécile fixe ton point de départ. On part de ce que ton corps fait aujourd’hui, pas de ce qu’il faisait à 30 ans.',
+	},
+	{
+		title: 'Pendant 16 semaines : avancer par étapes',
+		text: 'Renforcement musculaire, Pilates, yoga et relaxation se complètent. Chaque semaine, Cécile t’aide à doser : avancer, garder le même niveau ou alléger.',
+	},
+	{
+		title: 'À la fin : mesurer le chemin',
+		text: 'Un second bilan forme te permet de comparer avec le départ, et de choisir comment continuer par toi-même.',
+	},
+];
+
+const pourToi = [
+	'Tu n’as plus d’activité physique régulière depuis des mois ou des années',
+	'Tu veux retrouver de la force et de l’énergie pour ton quotidien',
+	'Tu peux réserver trois moments de 30 minutes dans ta semaine',
+	'Tu avances mieux quand quelqu’un suit tes progrès',
+];
+
+const pasPourToi = [
+	'Tu cherches un programme minceur ou un plan alimentaire',
+	'Tu veux préparer une course ou une compétition',
+	'Tu veux seulement des vidéos, sans rendez-vous',
+	'Tu as un symptôme nouveau ou inexpliqué : le médecin passe en premier',
+];
+
+const faqs = [
+	{
+		q: 'Combien de temps faut-il prévoir chaque semaine ?',
+		a: 'Environ 1 h 30 de pratique, en trois séances de 30 minutes, plus ton rendez-vous individuel en visio. Une séance collective s’ajoute tous les 15 jours, en direct ou en replay. C’est un repère : si ta semaine déborde, vous adaptez le rythme ensemble.',
+	},
+	{
+		q: 'J’ai déjà abandonné plusieurs fois. Pourquoi ce serait différent ?',
+		a: 'Personne ne peut te garantir que tu tiendras. Ce qui change ici, c’est le cadre : un départ à ton niveau réel, des séances courtes et un rendez-vous chaque semaine avec Cécile. Si une séance saute, on réorganise la suite au lieu de tout recommencer.',
+	},
+	{
+		q: 'Le programme est-il adapté à la ménopause ?',
+		a: 'Oui, si tu n’as pas de contre-indication médicale. RE-FLOW comprend du renforcement musculaire, que l’Assurance maladie recommande à la ménopause en complément d’activités en charge comme la marche. Le programme ne traite pas les symptômes de la ménopause : pour cela, parles-en à ton médecin.',
+	},
+	{
+		q: 'Puis-je commencer si je suis en surpoids ?',
+		a: 'Oui. Les mouvements s’adaptent à ton corps et à ce que tu peux faire aujourd’hui. RE-FLOW n’est pas un programme pour maigrir et ne promet pas de perte de poids. L’objectif est de bouger avec plus de force et de confiance.',
+	},
+	{
+		q: 'Et si j’ai des douleurs ou une maladie chronique ?',
+		a: 'Parles-en d’abord à ton médecin, puis à Cécile pendant votre échange. Elle est coach sportive diplômée d’État et certifiée APA, et a l’habitude d’adapter les séances. Le programme reste un accompagnement sportif : il ne remplace ni un diagnostic, ni un traitement, ni la kinésithérapie.',
+	},
+	{
+		q: 'Quel matériel faut-il ?',
+		a: 'Une connexion Internet et un téléphone, une tablette ou un ordinateur. Pour les exercices, Cécile te dit quoi prévoir pendant le premier échange. Attends ce moment avant d’acheter quoi que ce soit.',
+	},
+	{
+		q: 'Combien coûte RE-FLOW ?',
+		a: tarif
+			? `Le programme complet de 4 mois coûte ${tarif}. Tu peux payer en 2 ou 3 fois.`
+			: 'Envoie un message à Cécile sur WhatsApp : elle t’indique le tarif et les modalités avant toute inscription. Tu peux payer en 2 ou 3 fois.',
+	},
+];
+
+/**
+ * Vidéo « étirements à la porte » : la section s’affiche dès que
+ * etirements-porte.mp4 et etirements-porte.webp sont dans src/assets/videos/.
+ */
+const etirementsVideo = Object.values(
+	import.meta.glob<string>('../../assets/videos/etirements-porte.mp4', {
+		eager: true,
+		query: '?url',
+		import: 'default',
+	}),
+)[0];
+const etirementsPoster = Object.values(
+	import.meta.glob<ImageMetadata>('../../assets/videos/etirements-porte.webp', {
+		eager: true,
+		import: 'default',
+	}),
+)[0];
+const poster = etirementsPoster && (await getImage({ src: etirementsPoster, width: 640, format: 'webp' }));
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const siteUrl = (Astro.site?.toString() ?? `${Astro.url.origin}/`).replace(/\/$/, '');
+
+const structuredData = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		'@id': `${pageUrl}#service`,
+		name: 'RE-FLOW : programme de reprise du sport en ligne',
+		serviceType: 'Coaching sportif en ligne',
+		description,
+		url: pageUrl,
+		provider: { '@id': `${siteUrl}/#coaching-service` },
+		areaServed: { '@type': 'Country', name: 'France' },
+		audience: {
+			'@type': 'Audience',
+			audienceType: 'Femmes de 45 à 60 ans qui reprennent une activité physique',
+		},
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: faqs.map((f) => ({
+			'@type': 'Question',
+			name: f.q,
+			acceptedAnswer: { '@type': 'Answer', text: f.a },
+		})),
+	},
+];
+
+const h2 = 'text-3xl text-(--primary) text-balance sm:text-4xl';
+const btnPrimary =
+	'inline-flex items-center justify-center rounded-full bg-(--primary) px-8 py-4 text-base font-medium text-(--on-primary) transition hover:bg-(--primary-container) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)';
+const btnWhatsapp =
+	'whatsapp-btn-outline rounded-full bg-(--surface-container-lowest) px-8 py-4 text-base font-medium';
+const tarifCta = tarif ? 'Poser une question à Cécile' : 'Demander le tarif';
+---
+
+<BaseLayout title={title} description={description} structuredData={structuredData}>
+	<Fragment slot="header">
+		<Header />
+	</Fragment>
+
+	<section class="px-4 pt-4 pb-16 sm:px-10 sm:pt-6 sm:pb-20 lg:px-16" aria-labelledby="reprise-title">
+		<div class="mx-auto max-w-container">
+			<Breadcrumbs
+				items={[
+					{ name: 'Accueil', href: '/' },
+					{ name: 'Reprendre le sport à 50 ans', href: '/reprendre-le-sport-femme-50-ans/' },
+				]}
+			/>
+			<div class="mt-6 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+				<div>
+					<h1
+						id="reprise-title"
+						class="text-4xl leading-tight font-medium text-(--primary) text-balance sm:text-5xl"
+					>
+						Retrouver de la force et de l’énergie, même après des années sans sport
+					</h1>
+					<p class="mt-6 max-w-xl text-lg leading-relaxed text-(--on-surface-body) text-pretty">
+						RE-FLOW est un programme en ligne de 4 mois pour les femmes de 45 à 60 ans. Trois séances de
+						30 minutes par semaine, chez toi, et un rendez-vous individuel chaque semaine avec Cécile.
+					</p>
+					<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+						<TunnelCtaLink campaign={`${campaign}-hero`} class={btnPrimary}>
+							{TUNNEL_IMMERSION_CTA_LABEL}
+						</TunnelCtaLink>
+						<WhatsAppCtaLink campaign={`${campaign}-hero`} showIcon={true} class={btnWhatsapp}>
+							{tarifCta}
+						</WhatsAppCtaLink>
+					</div>
+					<p class="mt-4 text-sm leading-relaxed text-(--secondary)">
+						L’immersion est offerte et sans engagement. Le programme de 4 mois est payant{
+							tarif ? `\u00a0: ${tarif}, en 2 ou 3 fois si tu veux` : ''
+						}.
+					</p>
+				</div>
+				<Image
+					src={heroImage}
+					alt="Une femme fait un exercice de renforcement avec un élastique dans son salon, devant une visio"
+					widths={[480, 768, 1152]}
+					sizes="(min-width: 1024px) 50vw, 100vw"
+					class="aspect-4/3 w-full rounded-2xl object-cover"
+					loading="eager"
+					fetchpriority="high"
+				/>
+			</div>
+		</div>
+	</section>
+
+	<section class="bg-(--surface-container-low) px-4 py-16 sm:px-10 sm:py-20 lg:px-16" aria-labelledby="situations-title">
+		<div class="mx-auto max-w-container">
+			<h2 id="situations-title" class={h2}>Ça se voit d’abord dans les petites choses</h2>
+			<dl class="mt-10 grid gap-x-16 gap-y-8 sm:grid-cols-2">
+				{
+					situations.map((s) => (
+						<div class="border-t border-(--primary)/20 pt-5">
+							<dt class="text-xl font-medium text-(--primary)">{s.title}</dt>
+							<dd class="mt-2 text-base leading-relaxed text-(--on-surface-body)">{s.text}</dd>
+						</div>
+					))
+				}
+			</dl>
+			<div class="mt-10 max-w-2xl space-y-4 text-lg leading-relaxed text-(--on-surface-body) text-pretty">
+				<p>
+					Un corps qui bouge moins perd de la force et du souffle. L’effort coûte plus cher, alors on bouge
+					encore moins. Ce n’est pas un manque de volonté, et ça peut se retravailler à tout âge.
+				</p>
+				<p>
+					Le piège, c’est de repartir trop fort. RE-FLOW fait l’inverse : commencer à ton niveau, puis avancer
+					par étapes, avec quelqu’un qui suit.
+				</p>
+			</div>
+			<p class="mt-6 max-w-2xl text-sm leading-relaxed text-(--on-surface-body)">
+				Un essoufflement récent, inhabituel ou accompagné de douleurs dans la poitrine ne relève pas du
+				sport : consulte un médecin avant toute reprise, et appelle le 15 en cas d’urgence.
+			</p>
+		</div>
+	</section>
+
+	{etirementsVideo && (
+		<section class="px-4 pt-16 sm:px-10 sm:pt-20 lg:px-16" aria-labelledby="essai-title">
+			<div class="mx-auto grid max-w-container items-center gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+				<div class="max-w-2xl">
+					<h2 id="essai-title" class={h2}>Tu as une porte ? Essaie avec Cécile</h2>
+					<p class="mt-5 text-lg leading-relaxed text-(--on-surface-body) text-pretty">
+						En une minute, elle te montre trois étirements avec le cadre d’une porte : l’avant du corps,
+						l’arrière, puis les côtés. Pas de tapis, pas de matériel à acheter.
+					</p>
+					<p class="mt-4 text-base leading-relaxed text-(--on-surface-body)">
+						Va doucement, et arrête-toi si un mouvement fait mal. Cette vidéo vient de son compte Instagram :
+						les séances du programme, elles, durent environ 30 minutes.
+					</p>
+					<details class="mt-6 max-w-xl">
+						<summary class="cursor-pointer font-medium text-(--primary) underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)">
+							Lire la transcription
+						</summary>
+						<div class="mt-4 space-y-3 text-base leading-relaxed text-(--on-surface-body)">
+							{transcription.map((t) => <p>{t}</p>)}
+						</div>
+					</details>
+				</div>
+				<video
+					class="mx-auto aspect-9/16 w-full max-w-xs rounded-2xl bg-(--plum-ink) object-cover"
+					controls
+					playsinline
+					preload="none"
+					poster={poster?.src}
+					width="720"
+					height="1280"
+					aria-label="Cécile montre trois étirements avec le cadre d’une porte, vidéo sous-titrée d’une minute"
+				>
+					<source src={etirementsVideo} type="video/mp4" />
+				</video>
+			</div>
+		</section>
+	)}
+
+	<section class="px-4 py-16 sm:px-10 sm:py-20 lg:px-16" aria-labelledby="inclus-title">
+		<div class="mx-auto max-w-container">
+			<h2 id="inclus-title" class={h2}>Ce que tu reçois pendant 4 mois</h2>
+			<dl class="mt-10 grid gap-5 sm:grid-cols-2">
+				{
+					inclus.map((i) => (
+						<div class="rounded-2xl bg-(--surface-container-lowest) p-6 ring-1 ring-black/5 sm:p-8">
+							<dt class="text-xl font-medium text-(--primary)">{i.title}</dt>
+							<dd class="mt-2 text-base leading-relaxed text-(--on-surface-body)">{i.text}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</section>
+
+	<section class="bg-(--sage)/25 px-4 py-16 sm:px-10 sm:py-20 lg:px-16" aria-labelledby="etapes-title">
+		<div class="mx-auto max-w-container">
+			<h2 id="etapes-title" class={h2}>Comment ça se passe</h2>
+			<ol class="mt-10 grid gap-10 lg:grid-cols-3">
+				{
+					etapes.map((e, i) => (
+						<li>
+							<span
+								class="flex size-10 items-center justify-center rounded-full bg-(--primary) font-semibold text-(--on-primary)"
+								aria-hidden="true"
+							>
+								{i + 1}
+							</span>
+							<h3 class="mt-4 text-xl font-medium text-(--primary)">{e.title}</h3>
+							<p class="mt-2 text-base leading-relaxed text-(--on-surface-body)">{e.text}</p>
+						</li>
+					))
+				}
+			</ol>
+			<p class="mt-10 max-w-2xl text-base leading-relaxed text-(--on-surface-body)">
+				Après 50 ans, le renforcement a toute sa place. À la ménopause, <a
+					href="https://www.ameli.fr/assure/sante/themes/menopause/vivre-lors-menopause"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="font-medium text-(--primary) underline underline-offset-4"
+					>l’Assurance maladie conseille<span class="sr-only"> (nouvel onglet)</span></a
+				> de l’associer à des exercices en charge, comme la marche, pour limiter le risque d’ostéoporose.
+			</p>
+		</div>
+	</section>
+
+	<section class="px-4 py-16 sm:px-10 sm:py-20 lg:px-16" aria-labelledby="cecile-title">
+		<div class="mx-auto grid max-w-container items-center gap-10 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-16">
+			<Image
+				src={coachImage}
+				alt="Cécile Cichosz, coach sportive, assise sur un tapis"
+				width={640}
+				class="mx-auto aspect-4/5 w-full max-w-xs rounded-2xl object-cover object-top"
+			/>
+			<div class="max-w-2xl">
+				<h2 id="cecile-title" class={h2}>Cécile, ta coach du début à la fin</h2>
+				<p class="mt-5 text-lg leading-relaxed text-(--on-surface-body)">
+					Cécile Cichosz est coach sportive diplômée d’État (BPJEPS Activités de la forme) et certifiée en
+					Activité Physique Adaptée. Son métier : partir du corps tel qu’il est aujourd’hui, même quand il a
+					peu bougé, et construire la suite sans brusquer.
+				</p>
+				<p class="mt-4 text-lg leading-relaxed text-(--on-surface-body)">
+					C’est avec elle que tu fais le point chaque semaine, de ton premier bilan au dernier.
+				</p>
+				<a
+					href="/a-propos/"
+					class="mt-5 inline-block font-medium text-(--primary) underline underline-offset-4"
+					>Découvrir son parcours</a
+				>
+			</div>
+		</div>
+	</section>
+
+	<Testimonials names={['Nadia', 'Sophie', 'Rachel']} />
+
+	<section class="px-4 py-16 sm:px-10 sm:py-20 lg:px-16" aria-labelledby="pour-qui-title">
+		<div class="mx-auto max-w-container">
+			<h2 id="pour-qui-title" class={h2}>Est-ce que RE-FLOW te convient ?</h2>
+			<div class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
+				<div>
+					<h3 class="text-xl font-medium text-(--primary)">Oui, si…</h3>
+					<ul class="mt-4 space-y-3">
+						{
+							pourToi.map((t) => (
+								<li class="flex items-start gap-3 leading-relaxed text-(--on-surface-body)">
+									<Check class="mt-1 size-5 shrink-0 text-(--primary)" aria-hidden="true" />
+									<span>{t}</span>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+				<div>
+					<h3 class="text-xl font-medium text-(--primary)">Plutôt non, si…</h3>
+					<ul class="mt-4 space-y-3">
+						{
+							pasPourToi.map((t) => (
+								<li class="flex items-start gap-3 leading-relaxed text-(--on-surface-body)">
+									<X class="mt-1 size-5 shrink-0 text-(--secondary)" aria-hidden="true" />
+									<span>{t}</span>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="tarif" class="bg-(--sage)/25 px-4 py-16 sm:px-10 sm:py-20 lg:px-16" aria-labelledby="tarif-title">
+		<div class="mx-auto max-w-2xl text-center">
+			<h2 id="tarif-title" class={h2}>
+				{tarif ? `${tarif} pour 4 mois d’accompagnement` : 'Le tarif, avant toute décision'}
+			</h2>
+			<p class="mt-5 text-lg leading-relaxed text-(--on-surface-body) text-pretty">
+				{
+					tarif
+						? 'Les 48 séances, les rendez-vous individuels, les séances collectives, le suivi et les deux bilans sont compris.'
+						: 'Un message suffit pour le connaître. Cécile te répond avec le prix du programme complet et les modalités, avant toute inscription.'
+				}
+				{' '}Tu peux payer en 2 ou 3 fois.
+			</p>
+			<div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+				<WhatsAppCtaLink
+					campaign={`${campaign}-tarif`}
+					showIcon={true}
+					class="whatsapp-btn rounded-full px-8 py-4 text-base font-medium"
+				>
+					{tarifCta}
+				</WhatsAppCtaLink>
+			</div>
+		</div>
+	</section>
+
+	<section id="faq" class="px-4 py-16 sm:px-10 sm:py-20 lg:px-16" aria-labelledby="faq-title">
+		<div class="mx-auto max-w-3xl">
+			<h2 id="faq-title" class={h2}>Tes questions</h2>
+			<div class="mt-8 space-y-3">
+				{
+					faqs.map((f) => (
+						<details class="accordion-item group rounded-2xl bg-(--surface-container-lowest) px-5 py-4 ring-1 ring-black/5">
+							<summary class="cursor-pointer list-none text-base font-semibold text-(--on-surface) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)">
+								<span class="flex items-center justify-between gap-3">
+									<span>{f.q}</span>
+									<span
+										class="grid size-8 shrink-0 place-items-center rounded-full bg-(--sage)/70 text-lg leading-none transition group-open:rotate-45"
+										aria-hidden="true"
+									>
+										+
+									</span>
+								</span>
+							</summary>
+							<p class="mt-3 text-base leading-relaxed text-(--on-surface-body)">{f.a}</p>
+						</details>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="bg-(--surface-container-low) px-4 py-16 sm:px-10 sm:py-20 lg:px-16" aria-labelledby="fin-title">
+		<div class="mx-auto max-w-2xl text-center">
+			<h2 id="fin-title" class={h2}>Commence par quatre jours</h2>
+			<p class="mt-5 text-lg leading-relaxed text-(--on-surface-body) text-pretty">
+				L’immersion offerte te permet de découvrir l’approche de Cécile avant de décider pour la suite.
+			</p>
+			<div class="mt-8 flex justify-center">
+				<TunnelCtaLink campaign={`${campaign}-fin`} class={btnPrimary}>
+					{TUNNEL_IMMERSION_CTA_LABEL}
+				</TunnelCtaLink>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
