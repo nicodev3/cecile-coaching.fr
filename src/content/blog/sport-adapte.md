@@ -3,7 +3,7 @@ title: "Sport adapté : définition et premiers pas"
 seoTitle: "Sport adapté : définition, différences et où commencer"
 description: "Sport adapté : définition, différence avec l’APA et le handisport, sport sur ordonnance, publics concernés et repères pour débuter."
 pubDate: 'Jun 2 2026'
-updatedDate: 'Aug 24 2026'
+updatedDate: 'Dec 20 2026'
 heroImage: '../../assets/sport-adapte.webp'
 showQuizCta: true
 relatedPillars:
@@ -39,19 +39,19 @@ C’est la principale source de confusion sur ce sujet, et elle a des conséquen
 
 ### Le Sport Adapté au sens strict (FFSA)
 
-En France, « Sport Adapté » avec des majuscules désigne une discipline fédérale précise, encadrée par la **Fédération Française du Sport Adapté**. Elle organise la pratique — loisir comme compétition — des personnes en situation de **handicap mental ou psychique**, ou présentant des troubles cognitifs.
+En France, « Sport Adapté » avec des majuscules désigne une discipline fédérale précise, encadrée par la [Fédération Française du Sport Adapté](https://sportadapte.fr/la-ffsa/). Elle organise la pratique, en loisir comme en compétition, des personnes en situation de **handicap mental ou psychique** : déficience intellectuelle ou troubles psychiques.
 
 Si ta recherche concerne une maladie chronique ou une fatigue persistante, ce n’est probablement pas ce cadre que tu cherches, même si le mot correspond.
 
 ### Le handisport (FFH)
 
-La **Fédération Française Handisport** encadre, elle, la pratique des personnes en situation de **handicap physique ou sensoriel** - moteur, visuel, auditif.
+La [Fédération Française Handisport](https://www.handisport.org/presentation/) encadre, elle, la pratique des personnes en situation de **handicap physique ou sensoriel** - moteur, visuel, auditif.
 
 ### L’Activité Physique Adaptée (APA)
 
 L'**APA** est un champ professionnel, pas une fédération. Il correspond à une formation universitaire spécifique — licence ou master **STAPS mention APA-S** - qui habilite à accompagner les personnes fragilisées par la maladie, le handicap ou le vieillissement.
 
-Un·e **enseignant·e en APA** n’est ni un coach sportif généraliste, ni un kinésithérapeute. C’est un·e professionnel·le du mouvement formé·e à travailler avec des pathologies, des symptômes fluctuants et des contre-indications — et à adapter la séance en conséquence.
+Un·e **enseignant·e en APA** n’est ni un coach sportif généraliste, ni un kinésithérapeute. C’est un·e professionnel·le du mouvement formé·e à travailler avec des pathologies, des symptômes fluctuants et des contre-indications — et à adapter la séance en conséquence. D’autres professionnels peuvent aussi assurer des séances d’APA sur prescription : kinésithérapeutes, ergothérapeutes, psychomotriciens et, sous conditions de certification, éducateurs sportifs ([liste de l’Assurance Maladie](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee)).
 
 ### Le sport-santé
 
@@ -75,9 +75,11 @@ Lupus, polyarthrite, sclérose en plaques, fibromyalgie, diabète, insuffisance 
 
 La fatigue liée à une maladie (ou le syndrome de fatigue chronique) rend les programmes sportifs standards impraticables. Le sport adapté propose des séances calibrées, courtes, avec une logique de **dosage** plutôt que de progression linéaire.
 
+Le [syndrome de fatigue chronique (EM/SFC)](/blog/syndrome-de-fatigue-chronique/) demande une prudence particulière : un effort inadapté peut aggraver l’état de santé. L’[Assurance Maladie](https://www.ameli.fr/assure/sante/themes/asthenie-fatigue/un-cas-particulier-le-syndrome-de-fatigue-chronique-ou-encephalomyelite-myalgique) précise que toute activité physique doit alors être prescrite par un médecin qui connaît la maladie.
+
 ### Déconditionnement physique
 
-Après une longue hospitalisation, plusieurs mois d’inactivité forcée ou une période de sédentarité importante, le corps a besoin d’une reprise progressive. Le sport adapté permet de reconstruire une base solide sans risque de rechute ou de blessure.
+Après une longue hospitalisation, plusieurs mois d’inactivité forcée ou une période de sédentarité importante, le corps a besoin d’une reprise progressive. Le sport adapté permet de reconstruire une base solide par étapes, en limitant le risque de se blesser ou de s’épuiser.
 
 ### Reprise après traitement
 
@@ -102,17 +104,17 @@ Le sport adapté inverse cette logique : c’est le programme qui s’ajuste à 
 
 ## Le sport sur ordonnance : ce que dit le cadre français
 
-Depuis 2016, le code de la santé publique permet au médecin traitant de **prescrire une activité physique adaptée**. Le dispositif, souvent appelé « sport sur ordonnance », a été élargi par la loi du 2 mars 2022 : il ne concerne plus seulement les personnes en affection de longue durée (ALD), mais aussi les maladies chroniques, certains facteurs de risque et les situations de perte d’autonomie.
+Depuis la loi de janvier 2016, un médecin peut **prescrire une activité physique adaptée**. Le dispositif, souvent appelé « sport sur ordonnance », a été élargi par la loi du 2 mars 2022 : il ne concerne plus seulement les personnes en affection de longue durée (ALD), mais aussi les maladies chroniques, certains facteurs de risque et les situations de perte d’autonomie. La prescription peut venir de tout médecin qui participe à ta prise en charge, pas seulement de ton médecin traitant ([Assurance Maladie](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee)).
 
 Trois points à connaître avant de s’y engager :
 
-- **Une prescription n’est pas un remboursement.** L’Assurance Maladie ne prend pas en charge ces séances de façon générale. Certaines mutuelles, communes, départements ou agences régionales de santé proposent des aides, très variables d’un territoire à l’autre. Renseigne-toi localement avant de t’engager.
+- **Une prescription n’est pas un remboursement.** L’[Assurance Maladie](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee) ne rembourse pas ces séances, même prescrites. Certaines mutuelles, caisses de retraite ou collectivités proposent des aides, très variables d’un territoire à l’autre. Renseigne-toi localement avant de t’engager.
 - **La prescription précise le cadre**, pas seulement l’intention : type d’activité, contre-indications, précautions. C’est ce document qui permet au professionnel d’adapter réellement la séance.
 - **Elle suppose un professionnel qualifié.** Selon ton niveau de limitation, l’orientation peut se faire vers un enseignant en APA, un kinésithérapeute ou un éducateur sportif titulaire d’une qualification reconnue.
 
 ### Les Maisons Sport-Santé
 
-Lancées en 2019, les **Maisons Sport-Santé** sont des structures labellisées par l’État, réparties sur le territoire, dont le rôle est d’accueillir et d’orienter les personnes qui souhaitent reprendre une activité physique pour raison de santé. Elles constituent souvent le point d’entrée le plus simple quand on ne sait pas par où commencer.
+Créées en 2019 par les [ministères des Sports et de la Santé](https://www.sports.gouv.fr/les-maisons-sport-sante-un-outil-d-egalite-des-chances-et-d-acces-au-droit-de-la-sante-par-le-sport), les **Maisons Sport-Santé** accueillent et orientent les personnes qui souhaitent reprendre une activité physique pour raison de santé. On peut s’y rendre avec ou sans ordonnance. Elles constituent souvent le point d’entrée le plus simple quand on ne sait pas par où commencer.
 
 ---
 
@@ -169,7 +171,7 @@ Toute personne pour qui un programme sportif standard n’est pas approprié : m
 
 ### Le sport adapté est-il remboursé ?
 
-Pas de façon générale. Une prescription médicale d’activité physique adaptée ne vaut pas prise en charge par l’Assurance Maladie. Des aides existent selon les mutuelles et les collectivités, mais elles varient fortement d’un territoire à l’autre.
+Non, pas par l’Assurance Maladie, même avec une prescription médicale d’activité physique adaptée. Des aides existent selon les mutuelles et les collectivités, mais elles varient fortement d’un territoire à l’autre.
 
 ### Faut-il une ordonnance pour commencer ?
 
@@ -186,6 +188,17 @@ Oui, à condition que le cadre soit construit avec un·e professionnel·le : sé
 - [Activité Physique Adaptée : définition, bienfaits, accompagnement](/activites-physiques-adaptees/)
 - [Coach APA : rôle et différences avec un coach sportif](/blog/coach-apa/)
 - [Kiné, coach sportif ou coach APA : qui consulter ?](/blog/kine-coach-sportif-coach-apa/)
-- [Fatiguée et maladie chronique : peut-on vraiment bouger ?](/blog/fatiguee-bouger-maladie-chronique/)
+- [Fatigue chronique : bouger ou se reposer aujourd’hui ?](/blog/fatiguee-bouger-maladie-chronique/)
 - [Exemples d’exercices d’Activité Physique Adaptée](/blog/activite-physique-adaptee-exercices/)
 - [Maladie chronique et déconditionnement : reprendre le mouvement](/mouvement-maladie-chronique/)
+
+---
+
+## Sources
+
+- [Assurance Maladie — La prescription d’activité physique adaptée](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee)
+- [Haute Autorité de santé — Consultation et prescription médicale d’activité physique à des fins de santé](https://www.has-sante.fr/jcms/c_2876862/fr/consultation-et-prescription-medicale-d-activite-physique-a-des-fins-de-sante)
+- [Assurance Maladie — Un cas particulier : le syndrome de fatigue chronique](https://www.ameli.fr/assure/sante/themes/asthenie-fatigue/un-cas-particulier-le-syndrome-de-fatigue-chronique-ou-encephalomyelite-myalgique)
+- [Ministère des Sports — Les Maisons Sport-Santé](https://www.sports.gouv.fr/les-maisons-sport-sante-un-outil-d-egalite-des-chances-et-d-acces-au-droit-de-la-sante-par-le-sport)
+- [Fédération Française du Sport Adapté — La FFSA](https://sportadapte.fr/la-ffsa/)
+- [Fédération Française Handisport — Présentation](https://www.handisport.org/presentation/)

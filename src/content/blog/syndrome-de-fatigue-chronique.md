@@ -210,7 +210,7 @@ Il n'y a pas de délai type, mais il est fréquemment long. Le diagnostic suppos
 - [Fatigue chronique : que faire concrètement ?](/blog/fatigue-chronique-que-faire/)
 - [Symptômes de la fatigue chronique : les reconnaître](/blog/fatigue-chronique-symptomes/)
 - [Fatigue chronique : quels tests et examens ?](/blog/fatigue-chronique-tests-examens/)
-- [Je suis fatiguée - est-ce que bouger va vraiment m'aider ?](/blog/fatiguee-bouger-maladie-chronique/)
+- [Fatigue chronique : bouger ou se reposer aujourd’hui ?](/blog/fatiguee-bouger-maladie-chronique/)
 - [Activité Physique Adaptée : définition et accompagnement en ligne](/activites-physiques-adaptees/)
 
 Pour un [coaching sportif adapté en ligne](/coach-apa-en-ligne/) dans ce contexte, une discussion préalable avec Cécile permet de vérifier si le cadre RE-FLOW est adapté à ta situation actuelle. Tu peux aussi consulter [son parcours](/a-propos/) avant de [prendre contact](/contact/).

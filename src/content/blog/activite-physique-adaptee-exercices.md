@@ -3,7 +3,7 @@ title: "Exercices d’activité physique adaptée pour débuter"
 seoTitle: "Exercices d’activité physique adaptée : exemples | RE-FLOW"
 description: "Activité physique adaptée : exemples d’exercices de mobilité, de renforcement doux et d’équilibre, dosés pour une maladie ou une fatigue chronique."
 pubDate: 'Jun 2 2026'
-updatedDate: 'Oct 4 2026'
+updatedDate: 'Dec 20 2026'
 heroImage: '../../assets/women_doing_different_forms_of_exercices.webp'
 showQuizCta: true
 relatedPillars:
@@ -14,7 +14,9 @@ relatedPillars:
 
 Tu cherches des **exercices d’activité physique adaptée** : lesquels, à quelle intensité, et comment les modifier les jours difficiles ? Cette page propose des exemples — pas un programme clé en main, mais des repères pour comprendre la logique de l’APA en pratique.
 
-> **Avant de commencer** : si ta maladie est instable, si tu as eu un événement médical récent ou si tu as des douleurs nouvelles, l’avis médical reste le point de départ. Ces exercices sont des exemples généraux, pas une prescription personnalisée.
+> **Avant de commencer** : si ta maladie est instable, si tu as eu un événement médical récent ou si tu as des douleurs nouvelles, l’avis médical reste le point de départ. Ces exercices sont des exemples généraux, pas une prescription personnalisée. L’Assurance Maladie propose un [questionnaire en 7 questions](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/l-activite-physique-selon-ses-aptitudes-et-en-securite) pour savoir si tu dois consulter avant de bouger davantage : vivre avec une maladie chronique en fait partie.
+>
+> **Si tes symptômes s’aggravent après un effort**, parfois plusieurs heures ou jours plus tard, n’utilise pas ces exemples sans avis médical. Ce malaise post-effort est le signe central du [syndrome de fatigue chronique (EM/SFC)](/blog/syndrome-de-fatigue-chronique/), où les programmes d’exercice standards sont déconseillés.
 
 ---
 
@@ -67,6 +69,8 @@ La mobilité articulaire est souvent le premier domaine travaillé en APA — p
 
 Le renforcement musculaire en APA vise à **maintenir la force fonctionnelle** - celle qui sert dans la vie quotidienne : se lever d’une chaise, monter des marches, porter des courses.
 
+Le lever de chaise et le relevé de talon font aussi partie des [exercices de renforcement à faire chez soi](https://www.nhs.uk/live-well/exercise/strength-exercises/) proposés par le NHS, le service de santé britannique. Il conseille une chaise solide, stable et sans roulettes, et une progression lente.
+
 ### Poussée sur les accoudoirs (lever de chaise simplifié)
 
 **Position** : assis·e sur le bord d’une chaise solide, mains sur les accoudoirs ou sur les cuisses.  
@@ -96,7 +100,7 @@ Le renforcement musculaire en APA vise à **maintenir la force fonctionnelle** -
 
 ## Exemples d’exercices d’équilibre
 
-L’équilibre se dégrade rapidement en cas d’inactivité, de maladie neurologique ou de prise de certains traitements. Le travailler réduit le risque de chute et améliore la confiance dans ses déplacements.
+L’équilibre se dégrade rapidement en cas d’inactivité, de maladie neurologique ou de prise de certains traitements. Chez les personnes âgées à risque de chute, la [Haute Autorité de santé](https://www.has-sante.fr/upload/docs/application/pdf/2024-04/synthese_aps_personnes_agees_a_risque_de_chute.pdf) recommande d’associer des exercices d’équilibre et de renforcement des jambes. Quel que soit ton âge, garde un mur ou une chaise stable à portée de main.
 
 ### Appui unipodal (avec appui)
 
@@ -132,7 +136,7 @@ La respiration est souvent oubliée dans les programmes sportifs classiques. En 
 ### Cohérence cardiaque simplifiée
 
 **Mouvement** : inspirer pendant 4 secondes, expirer pendant 6 secondes. Répéter pendant 3 à 5 minutes.  
-**Objectif** : activer le système nerveux parasympathique, favoriser la récupération.  
+**Objectif** : ralentir la respiration et t’offrir un moment de calme, sans forcer ni bloquer l’air.  
 **Dosage** : à utiliser en fin de séance ou les jours de forte fatigue à la place d’une séance complète.
 
 ---
@@ -145,7 +149,9 @@ Une séance d’Activité Physique Adaptée n’est pas une liste d’exercices 
 2. **Partie principale** (10 à 20 min) - 2 à 4 exercices adaptés à l’énergie du jour
 3. **Retour au calme** (5 min) — étirements légers, respiration, ressenti
 
-La durée totale peut varier de 15 à 40 minutes selon l’état du jour. Un "mauvais jour" ne signifie pas annuler la séance — il signifie faire la version courte et douce.
+La durée totale peut varier de 15 à 40 minutes selon l’état du jour. Un "mauvais jour", tu peux choisir la version courte et douce, ou simplement te reposer. Pour t’aider à trancher, lis [bouger ou se reposer quand on est fatiguée](/blog/fatiguee-bouger-maladie-chronique/).
+
+Ces repères ne correspondent pas à un programme prescrit. Dans ce cadre, la [Haute Autorité de santé](https://www.has-sante.fr/jcms/c_2876862/fr/consultation-et-prescription-medicale-d-activite-physique-a-des-fins-de-sante) décrit 2 à 3 séances de 45 à 60 minutes par semaine pendant 3 mois, construites et supervisées par un professionnel de l’APA.
 
 ---
 
@@ -161,3 +167,13 @@ Pour comprendre le cadre complet :
 - [Activité Physique Adaptée : définition et accompagnement en ligne](/activites-physiques-adaptees/)
 - [Sport adapté : pour qui et comment commencer ?](/blog/sport-adapte/)
 - [Coach APA : rôle et fonctionnement](/blog/coach-apa/)
+
+---
+
+## Sources
+
+- [Haute Autorité de santé — Consultation et prescription médicale d’activité physique à des fins de santé](https://www.has-sante.fr/jcms/c_2876862/fr/consultation-et-prescription-medicale-d-activite-physique-a-des-fins-de-sante)
+- [Haute Autorité de santé — Activité physique et personnes âgées à risque de chute (synthèse 2024, PDF)](https://www.has-sante.fr/upload/docs/application/pdf/2024-04/synthese_aps_personnes_agees_a_risque_de_chute.pdf)
+- [Assurance Maladie — L’activité physique selon ses aptitudes et en sécurité](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/l-activite-physique-selon-ses-aptitudes-et-en-securite)
+- [Assurance Maladie — Un cas particulier : le syndrome de fatigue chronique](https://www.ameli.fr/assure/sante/themes/asthenie-fatigue/un-cas-particulier-le-syndrome-de-fatigue-chronique-ou-encephalomyelite-myalgique)
+- NHS, exercices à faire chez soi (en anglais) : [en position assise](https://www.nhs.uk/live-well/exercise/sitting-exercises/), [renforcement](https://www.nhs.uk/live-well/exercise/strength-exercises/), [équilibre](https://www.nhs.uk/live-well/exercise/balance-exercises/), [respiration](https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/)

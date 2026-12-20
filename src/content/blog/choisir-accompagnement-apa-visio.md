@@ -1,7 +1,7 @@
 ---
 title: "Comment choisir un accompagnement en activité physique adaptée en visio ?"
 seoTitle: "Choisir un accompagnement APA en visio : 8 critères"
-description: "Activité physique adaptée en visio : 8 critères pour comparer les accompagnements à distance, les questions à poser et les repères officiels (prescription, Maisons Sport-Santé)."
+description: "Activité physique adaptée en visio : 8 critères pour comparer les accompagnements à distance, les questions à poser et les repères officiels."
 pubDate: '2026-12-10'
 heroImage: '../../assets/guide-coach-apa-illustration.jpg'
 showQuizCta: true
