@@ -163,6 +163,7 @@ Chez **RE-FLOW par Cécile**, l’accompagnement prend la forme d’un coaching 
 
 Pour comprendre le cadre complet :
 - [Coaching sportif adapté en ligne : comment se déroule l’accompagnement](/coach-apa-en-ligne/)
+- [Reprendre le sport autour de 50 ans, après des années d’arrêt](/reprendre-le-sport-femme-50-ans/)
 - [Le parcours de Cécile, coach sportive BPJEPS certifiée APA](/a-propos/)
 - [Activité Physique Adaptée : définition et accompagnement en ligne](/activites-physiques-adaptees/)
 - [Sport adapté : pour qui et comment commencer ?](/blog/sport-adapte/)

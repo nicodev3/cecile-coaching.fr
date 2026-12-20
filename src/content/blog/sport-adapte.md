@@ -81,6 +81,8 @@ Le [syndrome de fatigue chronique (EM/SFC)](/blog/syndrome-de-fatigue-chronique/
 
 Après une longue hospitalisation, plusieurs mois d’inactivité forcée ou une période de sédentarité importante, le corps a besoin d’une reprise progressive. Le sport adapté permet de reconstruire une base solide par étapes, en limitant le risque de se blesser ou de s’épuiser.
 
+Si tu n’as pas de maladie mais que tu n’as plus bougé depuis des années, tu peux lire comment [reprendre le sport à 50 ans quand on est une femme](/reprendre-le-sport-femme-50-ans/).
+
 ### Reprise après traitement
 
 Chimiothérapie, corticothérapie longue, chirurgie : les traitements laissent des traces sur l’endurance, la force et la proprioception. Le sport adapté accompagne cette phase de transition en tenant compte des effets secondaires encore présents.
