@@ -202,7 +202,7 @@ Selon la situation, un travail régulier et bien dosé peut contribuer à :
 
 Le bénéfice le plus précieux est parfois discret : se sentir de nouveau actrice de son corps, sans devoir se battre contre lui.
 
-Si la fatigue est ton premier frein, l’article [je suis fatiguée : est-ce que bouger va vraiment m’aider ?](/blog/fatiguee-bouger-maladie-chronique/) peut compléter cette lecture.
+Si la fatigue est ton premier frein, l’article [je suis fatiguée : est-ce que bouger va vraiment m’aider ?](/blog/fatiguee-bouger-maladie-chronique/) peut compléter cette lecture. Et si tes symptômes s’aggravent après un effort, même modeste, lis d’abord l’article sur le [syndrome de fatigue chronique](/blog/syndrome-de-fatigue-chronique/) : les précautions y sont différentes.
 
 ---
 
