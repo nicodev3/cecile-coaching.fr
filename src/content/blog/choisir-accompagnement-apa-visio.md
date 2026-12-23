@@ -58,7 +58,9 @@ Un accompagnement sportif adapté ne pose pas de diagnostic, ne traite pas une m
 
 ### 7. Des conditions connues avant de t’engager
 
-Demande le **tarif**, la **durée** du programme, les **conditions d’arrêt** et ce qui se passe si tu dois faire une pause pour raison de santé. À savoir : les séances d’activité physique adaptée **ne sont pas remboursées par l’Assurance Maladie**, même sur prescription. Certaines mutuelles ou collectivités peuvent en financer une partie ([source : ameli.fr](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee)).
+Demande le **tarif**, la **durée** du programme, les **conditions d’arrêt** et ce qui se passe si tu dois faire une pause pour raison de santé. À savoir : en règle générale, l’Assurance Maladie **ne rembourse pas** les séances d’activité physique adaptée, même sur prescription. Certaines mutuelles ou collectivités peuvent en financer une partie ([source : ameli.fr](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee)).
+
+Il existe depuis 2026 quelques exceptions encadrées : certains [parcours de soins pour l’obésité complexe](https://www.auvergne-rhone-alpes.ars.sante.fr/parcours-coordonne-renforce-obesite-complexe-chez-ladulte-2) et, à titre expérimental dans trois régions (Bretagne, Nouvelle-Aquitaine, Provence-Alpes-Côte d’Azur), un [programme pour les personnes traitées pour un cancer](https://www.service-public.gouv.fr/particuliers/actualites/A18928). Demande à ton équipe soignante si tu peux en bénéficier.
 
 ### 8. Un format compatible avec ton quotidien
 
@@ -81,7 +83,7 @@ Si les réponses sont floues, ou si on te pousse à t’engager vite, prends le 
 
 ## Les repères officiels à connaître
 
-**La prescription d’activité physique adaptée.** Un médecin peut prescrire une activité physique adaptée aux personnes atteintes d’une affection de longue durée, d’une maladie chronique, présentant des facteurs de risque ou en perte d’autonomie. La prescription ne rend pas les séances remboursables, mais elle donne un cadre écrit à ton projet ([ameli.fr](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee)).
+**La prescription d’activité physique adaptée.** Un médecin peut prescrire une activité physique adaptée aux personnes atteintes d’une affection de longue durée, d’une maladie chronique, présentant des facteurs de risque ou en perte d’autonomie. La prescription ne suffit pas à rendre les séances remboursables, mais elle donne un cadre écrit à ton projet ([ameli.fr](https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee)).
 
 **Les Maisons Sport-Santé.** Ce réseau, lancé en 2019 par les ministères des Sports et de la Santé, accueille et oriente les personnes qui veulent reprendre une activité physique pour leur santé, avec ou sans ordonnance ([sports.gouv.fr](https://www.sports.gouv.fr/les-maisons-sport-sante-un-outil-d-egalite-des-chances-et-d-acces-au-droit-de-la-sante-par-le-sport)). C’est une bonne porte d’entrée si tu préfères un accompagnement près de chez toi.
 
@@ -92,6 +94,8 @@ Si les réponses sont floues, ou si on te pousse à t’engager vite, prends le 
 RE-FLOW est un coaching sportif adapté, **100 % en ligne**, pour les femmes vivant avec une maladie chronique, une fatigue chronique, des douleurs ou un déconditionnement physique. Il est proposé par **Cécile Cichosz**, coach sportive diplômée d’État BPJEPS Activités de la forme et certifiée APA ([sa formation et son cadre](/a-propos/#formation)).
 
 Concrètement : un programme de **4 mois**, **48 séances vidéo guidées** à ajuster selon ton énergie, et un **point individuel chaque semaine en visio**. Tu peux le tester avec l’**immersion gratuite de 4 jours**, et le tarif se discute lors d’un échange. Le détail est sur la page [coaching sportif adapté en ligne](/coach-apa-en-ligne/).
+
+**Si tu vis avec une EM/SFC ou un malaise post-effort**, parles-en d’abord à l’équipe médicale qui te suit, avant l’immersion comme avant le programme : même un petit effort peut aggraver tes symptômes.
 
 ---
 
