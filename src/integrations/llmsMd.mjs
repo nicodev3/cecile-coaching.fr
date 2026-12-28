@@ -80,10 +80,15 @@ export default function llmsMd() {
 					write(`${mdRelative}.md`, generateMarkdownFile(page, SITE_URL));
 				}
 
-				write(
-					'llms.txt',
-					generateLlmsTxtContent(pages, SITE_URL, SITE_NAME, SITE_DESCRIPTION, true),
-				);
+				// La bibliothèque nomme l'accueil `/index.md`, mais le fichier généré est `/home.md`.
+				const llmsTxt = generateLlmsTxtContent(
+					pages,
+					SITE_URL,
+					SITE_NAME,
+					SITE_DESCRIPTION,
+					true,
+				).replace(`(${SITE_URL}/index.md)`, `(${SITE_URL}/home.md)`);
+				write('llms.txt', llmsTxt);
 				write('llms-full.txt', generateLlmsFullTxtContent(pages, SITE_URL, SITE_NAME));
 				logger.info(`${pages.length} pages Markdown pour les moteurs génératifs.`);
 			},
