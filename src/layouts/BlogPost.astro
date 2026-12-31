@@ -133,7 +133,7 @@ const blogPostingStructuredData = {
 				margin: 0 0 1.25rem;
 			}
 			/* Chapô : même police de lecture, léger relief — pas une « mini-une » */
-			.article-prose :global(p:first-child) {
+			.article-prose > :global(p:first-child) {
 				font-size: 1.125em;
 				line-height: 1.65;
 				color: var(--on-surface);
@@ -149,7 +149,7 @@ const blogPostingStructuredData = {
 				transition: color 0.15s ease;
 			}
 			.article-prose :global(a:hover) {
-				color: var(--primary-container);
+				color: var(--plum-ink);
 			}
 			.article-prose :global(ul),
 			.article-prose :global(ol) {
@@ -318,7 +318,7 @@ const blogPostingStructuredData = {
 									<p class="text-sm leading-relaxed text-(--on-surface-variant)">
 										Cet article complète le guide <a
 											href={pillar.slug}
-											class="font-semibold text-(--primary) underline underline-offset-2 hover:text-(--on-surface-accent)"
+											class="font-semibold text-(--primary) underline underline-offset-2 hover:text-(--plum-ink)"
 										>
 											{pillar.label}
 										</a>. {pillar.tagline}
@@ -332,7 +332,7 @@ const blogPostingStructuredData = {
 						{showQuizCta && <BlogArticleQuizCta campaign={postId} />}
 						<BlogArticleNewsletter tunnelCampaign={tunnelCampaign} />
 
-						<aside class="mt-10 flex gap-4 rounded-2xl bg-white/80 p-5 ring-1 ring-black/8" aria-label="À propos de l’auteure">
+						<aside class="mt-10 flex gap-4 rounded-2xl bg-(--surface-container-lowest) p-5 ring-1 ring-black/8" aria-label="À propos de l’auteure">
 							<Image
 								src={coachImage}
 								alt={`${COACH_NAME}, coach sportive BPJEPS en ligne`}

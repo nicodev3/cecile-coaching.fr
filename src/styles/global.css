@@ -41,7 +41,7 @@
 	--on-surface-variant: var(--secondary);
 	/* Texte courant des pages longues (piliers, légal) : 9.8:1 sur --paper */
 	--on-surface-body: var(--slate);
-	/* Texte d’accent discret (surtitres, numéros, survols) */
+	/* Texte d’accent discret (surtitres, numéros). Pas pour les survols de liens : < 4.5:1 sur fond sauge, utiliser --plum-ink */
 	--on-surface-accent: var(--plum-soft);
 	--error: #ba1a1a;
 	--error-container: #fef2f2;
@@ -123,6 +123,24 @@ body {
 	::selection {
 		background-color: var(--primary-fixed);
 		color: var(--ink);
+	}
+}
+
+/* Voile blanc sur les photos de hero. Sous lg le texte occupe toute la largeur : le voile reste dense partout.
+   Dès lg il tient jusqu’à la fin de la colonne de texte (--scrim-hold), puis découvre la photo.
+   À 80 % de blanc, --on-surface-body et --plum-ink restent ≥ 4.5:1 même sur une zone noire de l’image. */
+.hero-scrim {
+	background-image: linear-gradient(to right, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.8));
+}
+
+@media (min-width: 64rem) {
+	.hero-scrim {
+		background-image: linear-gradient(
+			to right,
+			rgb(255 255 255 / 0.96) 0%,
+			rgb(255 255 255 / 0.8) var(--scrim-hold, 74%),
+			rgb(255 255 255 / 0.1) 100%
+		);
 	}
 }
 

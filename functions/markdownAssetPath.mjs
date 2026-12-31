@@ -4,7 +4,7 @@
  * Retourne null pour les fichiers statiques (images, CSS, API).
  */
 export function markdownAssetPath(pathname) {
-	let path = pathname;
+	let path;
 	try {
 		path = decodeURIComponent(pathname);
 	} catch {

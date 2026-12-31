@@ -2,14 +2,10 @@
 import {
 	ArrowDown,
 	BatteryLow,
-	CircleGauge,
 	Cloud,
 	PersonStanding,
 	RefreshCw,
-	Sprout,
 	TrendingDown,
-	Waypoints,
-	Wind,
 } from '@lucide/astro';
 
 const cycle = [
@@ -70,22 +66,18 @@ const pillars = [
 	{
 		title: 'Selon ton énergie',
 		desc: 'Des versions plus douces quand tu en as besoin.',
-		icon: Wind,
 	},
 	{
 		title: 'Progressivement',
 		desc: 'Reconstruire la confiance sans brusquer le corps.',
-		icon: Sprout,
 	},
 	{
 		title: 'Cadre clair',
 		desc: 'Savoir quoi faire pour ne pas se mettre en échec.',
-		icon: CircleGauge,
 	},
 	{
 		title: "L’objectif",
 		desc: 'Refaire une place au mouvement durablement.',
-		icon: Waypoints,
 	},
 ];
 
@@ -176,27 +168,24 @@ const reveal =
 				</p>
 			</div>
 
-			<div class="relative mt-12 pt-4 sm:mt-16">
-				<div class="relative z-10 mx-auto max-w-4xl text-center">
-					<h3 class="text-2xl text-(--primary) sm:text-3xl">La solution RE-FLOW</h3>
-					<p class="mt-4 text-lg text-(--on-surface-variant)">Une approche bienveillante pour refaire place au mouvement.</p>
+			<div class="mt-12 pt-4 sm:mt-16">
+				<div class="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
+					<div>
+						<h3 class="text-2xl text-(--primary) sm:text-3xl">La solution RE-FLOW</h3>
+						<p class="mt-4 text-lg text-(--on-surface-variant)">Une approche bienveillante pour refaire place au mouvement.</p>
+					</div>
+
+					<ul class="divide-y divide-(--plum)/15 border-y border-(--plum)/15">
+						{pillars.map((pillar) => (
+							<li class="grid gap-1 py-5 sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-6">
+								<h4 class="text-lg font-semibold text-(--primary)">{pillar.title}</h4>
+								<p class="text-base leading-relaxed text-(--on-surface-variant)">{pillar.desc}</p>
+							</li>
+						))}
+					</ul>
 				</div>
 
-				<ul class="relative z-10 mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-					{pillars.map((pillar) => (
-						<li class="flex flex-col gap-2">
-							<div class="flex items-center gap-3">
-								<span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-(--primary)/10 text-(--primary)">
-									<pillar.icon class="size-5" stroke-width={1.75} />
-								</span>
-								<h4 class="text-lg font-semibold text-(--on-surface)">{pillar.title}</h4>
-							</div>
-							<p class="text-sm leading-relaxed text-(--on-surface-variant)">{pillar.desc}</p>
-						</li>
-					))}
-				</ul>
-				
-				<div class="relative z-10 mt-10 text-center">
+				<div class="mt-10 text-center">
 					<a
 						href="#programme"
 						class="inline-flex min-h-11 items-center rounded-sm text-base font-semibold text-(--primary) underline decoration-(--primary)/40 underline-offset-4 transition hover:decoration-(--primary)"

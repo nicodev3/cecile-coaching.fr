@@ -247,3 +247,5 @@ Les cartes `.bento-card` gagnent un léger lift au hover (`translateY(-4px)`) sa
 - **Don't** remplacer les pilules par des boutons carrés sans décision produit explicite.
 - **Don't** utiliser du texte gris clair arbitraire sous le seuil `--secondary` sur papier.
 - **Don't** empiler plus de trois niveaux d’ombre sur une même zone.
+- **Don't** utiliser les motifs génériques : texte en dégradé, cartes en verre (fond translucide), rangées de pastilles à icône, cartes imbriquées. Préférer photos réelles, listes à filets plum/15 et surfaces pleines.
+- **Don't** poser de texte sur une photo sans `.hero-scrim`, avec `--on-surface-body` ou `--plum-ink`.

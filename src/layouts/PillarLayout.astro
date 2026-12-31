@@ -129,14 +129,14 @@ const articleStructuredData: StructuredData = {
 						fetchpriority="high"
 					/>
 					<div
-						class="absolute inset-0 bg-linear-to-r from-white via-white/85 to-white/10"
+						class="absolute inset-0 hero-scrim [--scrim-hold:62%]"
 						aria-hidden="true"
 					></div>
 					<div class="relative mx-auto flex min-h-[32rem] max-w-container flex-col px-4 pt-4 sm:min-h-[30rem] sm:px-10 sm:pt-0">
 						<Breadcrumbs items={crumbs} />
 						<div class="flex flex-1 items-center pb-8 sm:pb-12">
 							<div class="max-w-xl">
-								<p class="text-sm font-semibold tracking-widest text-(--on-surface-accent) uppercase">
+								<p class="text-sm font-semibold tracking-widest text-(--plum-ink) uppercase">
 									{heroEyebrow}
 								</p>
 								<h1
@@ -145,7 +145,7 @@ const articleStructuredData: StructuredData = {
 								>
 									{tieFrenchPunctuation(heroTitle)}
 								</h1>
-								<p class="mt-5 max-w-2xl text-base leading-relaxed text-(--secondary)">
+								<p class="mt-5 max-w-2xl text-base leading-relaxed text-(--on-surface-body)">
 									{tieFrenchPunctuation(heroDescription)}
 								</p>
 							</div>
@@ -242,7 +242,7 @@ const articleStructuredData: StructuredData = {
 						</div>
 						<ul class="mt-6 space-y-3 list-none pl-0">
 							{pillarPosts.map((post) => (
-								<li class="rounded-2xl bg-white/70 px-5 py-4 ring-1 ring-black/5">
+								<li class="rounded-2xl bg-(--surface-container-lowest) px-5 py-4 ring-1 ring-black/5">
 									<a
 										href={`/blog/${post.id}/`}
 										class="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--plum)"
@@ -269,7 +269,7 @@ const articleStructuredData: StructuredData = {
 				<div class="mt-6 space-y-3">
 					{
 						faqs.map((f) => (
-							<details class="accordion-item group rounded-2xl bg-white/70 px-5 py-4 ring-1 ring-black/5">
+							<details class="accordion-item group rounded-2xl bg-(--surface-container-lowest) px-5 py-4 ring-1 ring-black/5">
 								<summary class="cursor-pointer list-none text-base font-semibold text-(--on-surface) outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--plum)">
 									<span class="flex items-center justify-between gap-3">
 										<span>{tieFrenchPunctuation(f.q)}</span>

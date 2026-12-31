@@ -335,7 +335,7 @@ const reveal =
         reviewDialog
           .querySelector<HTMLElement>("[data-review-stars]")
           ?.toggleAttribute("hidden", opener.dataset.reviewGoogle !== "true");
-        reviewContent.textContent = `« ${opener.dataset.reviewQuote || ""} »`;
+        reviewContent.textContent = `«\u00a0${opener.dataset.reviewQuote || ""}\u00a0»`;
 
         reviewDialog.showModal();
       });

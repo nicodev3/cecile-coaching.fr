@@ -86,17 +86,17 @@ const reveal =
 
 	<script is:inline>
 		(function () {
-			var root = document.getElementById('coach-video-root');
+			const root = document.getElementById('coach-video-root');
 			if (!root) return;
 
-			var facade = root.querySelector('.coach-yt-facade');
-			var poster = root.querySelector('.coach-yt-poster');
-			var btn = root.querySelector('.coach-yt-play');
-			var iframe = root.querySelector('.coach-yt-mobile');
+			const facade = root.querySelector('.coach-yt-facade');
+			const poster = root.querySelector('.coach-yt-poster');
+			const btn = root.querySelector('.coach-yt-play');
+			const iframe = root.querySelector('.coach-yt-mobile');
 			if (!btn || !iframe || !facade) return;
 
 			btn.addEventListener('click', function () {
-				var url = iframe.getAttribute('data-src');
+				const url = iframe.getAttribute('data-src');
 				if (!url || iframe.getAttribute('src')) return;
 				iframe.setAttribute('src', url);
 				iframe.classList.remove('pointer-events-none', 'opacity-0');
